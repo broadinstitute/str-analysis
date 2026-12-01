@@ -6,8 +6,8 @@
     },
     "Motifs": {
       "REFERENCE": "AAAAG",
-      "BENIGN": ["AAAAG", "AAAGGG", "AAGAG"],
-      "PATHOGENIC": ["AAGGG", "ACAGG", "AGGGC", "AAGGC", "AGAGG"]
+      "BENIGN": ["AAAAG", "AAAGGG"],
+      "PATHOGENIC": ["AAGGG", "ACAGG", "AAAGG", "AGGGC"]
     },
     "UseOfftargetRegions": false
   },
