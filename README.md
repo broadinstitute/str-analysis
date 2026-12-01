@@ -8,21 +8,21 @@ The latest docker images:
 
 ```
 str-analysis python scripts:
-   weisburd/str-analysis@sha256:f6af967f6a911451b6751caa6473227db261819d5db45ff809bd6ee67f6de696
+   weisburd/str-analysis@sha256:53794bec1f10992fa1e228b66ed8145fa2b170a27dddcbd8599b68b422503ab1
 scripts + ExpansionHunter:
    weisburd/str-analysis-with-expansion-hunter@sha256:9ba5b739820deea823f404232903275884ce3c7874686b04d5ae402b2af87378
 scripts + TRGT:
-   weisburd/str-analysis-with-trgt@sha256:2f467ce9b5618751ab3c327f30236dcdbc75f92684a7a15d87b9897a107cf24b
+   weisburd/str-analysis-with-trgt@sha256:fefa2439c2e062ff8c6f824abd05382fcaea45e0941512406e83928a0408b984
 scripts + ATaRVa:
-   weisburd/str-analysis-with-atarva@sha256:16ea3052e60658311698b52424ffb4f6c2e7b0ad946fc3305fcc3b5a0f6053e6
+   weisburd/str-analysis-with-atarva@sha256:9f8a777de789824bfd1653b153588a8b5f6af59a4490f23d46aba6c2fe962367
 scripts + inquiSTR:
-   weisburd/str-analysis-with-inquistr@sha256:0e0f41687afda658ee5fbbd6f1db63db7102bb64b843dc9ef42da7e8f32296f9
+   weisburd/str-analysis-with-inquistr@sha256:9b6dba87ddb43290ac93d1c9de948ab979522420aa96e9c0af7bf9b816f0a6ab
 scripts + HipSTR:
-   weisburd/str-analysis-with-hipstr@sha256:aa7f8f2b63c879c67a8ae46b55f6cb4e59374957571539e9b3d8f30dfda81b0f
+   weisburd/str-analysis-with-hipstr@sha256:b458e77277e7f6534a7bbaabae31430510aee0e3eb4a9b1bfae122d7eff0a4a0
 scripts + GangSTR:
-   weisburd/str-analysis-with-gangstr@sha256:c1550467dc5eaa3cdbcaa9e482bc0985a52bc67ae92433a47216fea5f71e2532
+   weisburd/str-analysis-with-gangstr@sha256:7676b4adf8480ddefd887b3e715a3daeaa65e06ff5358f1cfee5b31974801990
 scripts + EnsembleTR:
-   weisburd/str-analysis-with-ensembletr@sha256:c8f71029899350a7340ef9069a612eee0fa990e4a106af19e89fb3ee445ee961
+   weisburd/str-analysis-with-ensembletr@sha256:a545fb60141b68c8fdee036aef9c573b11bb8fada31b043086c92ca22dd00c3e
 scripts + LongTR:
    weisburd/str-analysis-with-longtr@sha256:d1823d7fefdf58aa5ba264f3194b42e41cc474a0be76afbdfa817936b3d83169
 ```
