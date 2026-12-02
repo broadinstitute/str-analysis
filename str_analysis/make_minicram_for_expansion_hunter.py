@@ -75,6 +75,23 @@ def merge_nearby_regions(regions, max_distance):
     return merged_regions
 
 
+def format_seconds_and_megabytes_downloaded_from_cram_since(
+        bam_or_cram_reader, seconds_downloading_at_start, bytes_downloaded_at_start):
+    """Returns the time spent and data downloaded from the CRAM since a step started, for its "Completed ..." line.
+
+    Args:
+        bam_or_cram_reader (IntervalReader): The reader used during the step.
+        seconds_downloading_at_start (float): get_total_seconds_loading_from_cram() when the step started.
+        bytes_downloaded_at_start (int): get_total_bytes_loaded_from_cram() when the step started.
+
+    Returns:
+        str: e.g. " (12.34 seconds of it downloading 456.7Mb from the CRAM)".
+    """
+    seconds_downloading = bam_or_cram_reader.get_total_seconds_loading_from_cram() - seconds_downloading_at_start
+    megabytes_downloaded = (bam_or_cram_reader.get_total_bytes_loaded_from_cram() - bytes_downloaded_at_start) / 10**6
+    return f" ({seconds_downloading:0.2f} seconds of it downloading {megabytes_downloaded:0,.1f}Mb from the CRAM)"
+
+
 def main():
     parser = argparse.ArgumentParser(description="A script to generate BAMlets")
     # NOTE: make_bamlet.py defines this same arg with different help text, and that text is correct there:
@@ -222,8 +239,11 @@ def main():
     # OfftargetRegions, so this count is much larger than the number of loci in the catalog
     print(f"Processing {len(args.region):,d} regions")
     print(f"Retrieving reads within {args.window_size:,d}bp of each region")
+    # for a CRAM, creating the reader downloads and parses the index and reads the CRAM header
+    reader_setup_start_time = time.time()
     bam_or_cram_reader = IntervalReader(args.input_bam_or_cram, input_bai_or_crai_path, verbose=args.verbose, debug=args.debug,
                                  reference_fasta_path=args.reference_fasta, cache_byte_ranges=True)
+    print(f"Completed index and header loading in {time.time() - reader_setup_start_time:0.2f} seconds")
 
     for chrom, start, end in intervals:
         bam_or_cram_reader.add_interval(chrom, start, end)
@@ -236,6 +256,8 @@ def main():
     input_bam_file = None
     phase_name = "initial interval export"
     phase_start_time = time.time()
+    seconds_downloading_at_start = bam_or_cram_reader.get_total_seconds_loading_from_cram()
+    bytes_downloaded_at_start = bam_or_cram_reader.get_total_bytes_loaded_from_cram()
     try:
         # if no reads overlap the requested region(s), save_to_file returns 0 without writing the temp file,
         # so exit with a clear message instead of crashing on the empty file when pysam opens it below.
@@ -244,7 +266,9 @@ def main():
             print(f"ERROR: No reads were found within {args.window_size:,d}bp of any of the requested "
                   f"regions in {args.input_bam_or_cram}")
             sys.exit(1)
-        print(f"Completed {phase_name} in {time.time() - phase_start_time:0.2f} seconds")
+        print(f"Completed {phase_name} in {time.time() - phase_start_time:0.2f} seconds"
+              + ("" if input_is_bam else format_seconds_and_megabytes_downloaded_from_cram_since(
+                  bam_or_cram_reader, seconds_downloading_at_start, bytes_downloaded_at_start)))
         temporary_cram_file.seek(0)
 
         # parse the temp CRAM file and get byte ranges for mates
@@ -326,13 +350,17 @@ def main():
 
         phase_name = "final primary-and-mate export"
         phase_start_time = time.time()
+        seconds_downloading_at_start = bam_or_cram_reader.get_total_seconds_loading_from_cram()
+        bytes_downloaded_at_start = bam_or_cram_reader.get_total_bytes_loaded_from_cram()
         print(f"Exporting data for {len(intervals)} intervals to {args.output_cram}")
         bam_or_cram_reader.save_to_file(
             args.output_cram,
             disable_reference_compression=not args.enable_reference_compression_in_output_cram,
             write_cram=True,
             read_filter=is_read_in_a_window_or_a_mate_of_one)
-        print(f"Completed {phase_name} in {time.time() - phase_start_time:0.2f} seconds")
+        print(f"Completed {phase_name} in {time.time() - phase_start_time:0.2f} seconds"
+              + ("" if input_is_bam else format_seconds_and_megabytes_downloaded_from_cram_since(
+                  bam_or_cram_reader, seconds_downloading_at_start, bytes_downloaded_at_start)))
     except Exception:
         # the byte counters are only kept for the CRAM byte-range path, so leave them out for a BAM input
         print(f"ERROR: Failed during {phase_name} after {time.time() - phase_start_time:0.2f} seconds "
@@ -367,7 +395,8 @@ def main():
         total_containers = bam_or_cram_reader.get_total_containers_loaded_from_cram()
         total_requests = bam_or_cram_reader.get_total_byte_ranges_loaded_from_cram()
         print(f"Downloaded {total_containers:,d} containers ({total_requests:,d} read requests), "
-              f"{total_bytes/10**6:0,.1f}Mb in {round(total_duration_seconds, 2)} seconds")
+              f"{total_bytes/10**6:0,.1f}Mb in {round(total_duration_seconds, 2)} seconds, "
+              f"{bam_or_cram_reader.get_total_seconds_loading_from_cram():0.2f} seconds of which were spent downloading")
     if args.output_data_transfer_stats:
         bam_or_cram_reader.save_data_transfer_stats()
 

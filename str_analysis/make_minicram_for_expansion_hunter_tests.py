@@ -1,8 +1,11 @@
 """Tests for make_minicram_for_expansion_hunter.py"""
 
+import contextlib
+import io
 import json
 import os
 import random
+import re
 import sys
 import tempfile
 import unittest
@@ -140,6 +143,28 @@ class MakeMinicramTests(unittest.TestCase):
                 # both reads of every pair, each written once
                 self.assertEqual(len(output_reads), 2 * len(self.expected_read_names))
                 self.assertEqual(len(set(output_reads)), len(output_reads))
+
+    def test_reports_the_download_time_and_size_of_each_cram_export_step(self):
+        printed_output = io.StringIO()
+        with contextlib.redirect_stdout(printed_output):
+            self.run_make_minicram(self.input_paths["cram"])
+        printed_output = printed_output.getvalue()
+
+        self.assertRegex(printed_output, r"Completed index and header loading in [0-9.]+ seconds")
+        for step_name in "initial interval export", "final primary-and-mate export":
+            match = re.search(rf"Completed {step_name} in ([0-9.]+) seconds \(([0-9.]+) seconds of it downloading "
+                              rf"[0-9.,]+Mb from the CRAM\)", printed_output)
+            self.assertIsNotNone(match, f"No download breakdown for the {step_name} step in:\n{printed_output}")
+            # both are rounded to 2 decimals separately, so allow for rounding
+            self.assertLessEqual(float(match.group(2)), float(match.group(1)) + 0.01)
+        self.assertRegex(printed_output, r"in [0-9.]+ seconds, [0-9.]+ seconds of which were spent downloading")
+
+    def test_bam_input_does_not_report_cram_downloads(self):
+        printed_output = io.StringIO()
+        with contextlib.redirect_stdout(printed_output):
+            self.run_make_minicram(self.input_paths["bam"])
+        self.assertNotIn("from the CRAM)", printed_output.getvalue())
+        self.assertIn("Completed final primary-and-mate export in", printed_output.getvalue())
 
 
 if __name__ == "__main__":

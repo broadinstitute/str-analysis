@@ -1,8 +1,14 @@
 version 1.0
 
-# Runs ExpansionHunter (bw2 fork, optimized-streaming mode) on a CRAM that Cromwell localizes in full. See
+# Runs ExpansionHunter (bw2 fork, optimized-streaming mode) on a full CRAM, which the task copies to the VM's disk. See
 # run_expansion_hunter_using_make_minicram.wdl for a version that only reads the parts of the CRAM that ExpansionHunter
 # needs for the given TR catalog.
+#
+# The task prints lines that start with COST_LOG to its stdout, with what's needed to estimate its cost afterwards: the
+# VM's machine type and provisioning model (spot or standard), its CPUs and memory, the disk size, the number of CRAM
+# bytes read from storage (what Nearline retrieval is charged on) and how long each step took. Each attempt of a
+# preempted task prints its own, since each one copies the CRAM again. List them with:
+#   gsutil cat <task call folder>/stdout | grep ^COST_LOG
 #
 # While ExpansionHunter runs, a background helper process copies its incomplete output files to
 # <output_bucket>/checkpoints/<cram name without .cram>.<hash of the inputs>/ every checkpoint_interval_seconds, so
@@ -23,17 +29,23 @@ workflow RunExpansionHunter {
         String sex
         String output_bucket
         String? sample_id
+        String? requester_pays_project
 
         # The latest image built from docker_with_expansion_hunter/ (see sha256_dockerhub.txt)
         String docker = "weisburd/str-analysis-with-expansion-hunter@sha256:d944e62c72c7ba9be484a9b542260bbf2f4ef0f570b603ec8f1df2339e33f7f1"
         Int checkpoint_interval_seconds = 600
         Int? expansion_hunter_disk_size_gb
+        String expansion_hunter_disk_type = "HDD"
+        Int expansion_hunter_cpus = 2
+        Int expansion_hunter_memory_gb = 13
+        Int expansion_hunter_threads = 4
         Int preemptible_tries = 3
     }
 
     parameter_meta {
-        cram: "Input CRAM"
+        cram: "Input CRAM. The task copies it to the VM itself rather than through Cromwell, so that it can log the copy's duration and size"
         crai: "Index of the input CRAM"
+        requester_pays_project: "Google Cloud project to bill when copying the CRAM and its index from a requester-pays bucket"
         reference_fasta: "Reference genome FASTA that the CRAM was aligned to"
         reference_fasta_fai: "Index of reference_fasta. It must be in the same bucket folder as reference_fasta"
         tandem_repeat_catalog: "ExpansionHunter variant catalog (.json or .json.gz)"
@@ -41,6 +53,10 @@ workflow RunExpansionHunter {
         output_bucket: "gs:// folder where the ExpansionHunter json.gz and the checkpoints are written"
         sample_id: "SampleId written to the ExpansionHunter output. Defaults to the CRAM file name without .cram"
         expansion_hunter_disk_size_gb: "Overrides the ExpansionHunter step's disk size, which defaults to the size of the inputs plus 10 GB. That's enough for catalogs of up to ~1M loci. The whole 5.6M-locus TRExplorer catalog needs ~25 GB more than the inputs"
+        expansion_hunter_disk_type: "'HDD' or 'SSD'. With HDD, reading the CRAM may be limited by the disk's throughput, which grows with its size, while SSD has a high minimum throughput at any size, for a few cents more per run"
+        expansion_hunter_cpus: "Number of CPUs of the ExpansionHunter VM"
+        expansion_hunter_memory_gb: "Memory of the ExpansionHunter VM, in GB. Google Batch picks the cheapest machine type with at least this much"
+        expansion_hunter_threads: "ExpansionHunter --threads. Can be more than expansion_hunter_cpus, so that threads waiting on reads don't leave CPUs idle"
     }
 
     String output_dir = sub(output_bucket, "/+$", "")
@@ -57,9 +73,14 @@ workflow RunExpansionHunter {
             sample_id = select_first([sample_id, output_prefix]),
             output_dir = output_dir,
             output_prefix = output_prefix,
+            requester_pays_project = requester_pays_project,
             docker = docker,
             checkpoint_interval_seconds = checkpoint_interval_seconds,
             disk_size_gb_override = expansion_hunter_disk_size_gb,
+            disk_type = expansion_hunter_disk_type,
+            cpus = expansion_hunter_cpus,
+            memory_gb = expansion_hunter_memory_gb,
+            threads = expansion_hunter_threads,
             preemptible_tries = preemptible_tries,
     }
 
@@ -79,10 +100,28 @@ task ExpansionHunter {
         String sample_id
         String output_dir
         String output_prefix
+        String? requester_pays_project
         String docker
         Int checkpoint_interval_seconds
         Int? disk_size_gb_override
+        String disk_type
+        Int cpus
+        Int memory_gb
+        Int threads
         Int preemptible_tries
+        # false lets the task succeed even if its command fails (e.g. ExpansionHunter running out of memory), so that a
+        # benchmark of many settings still produces its cost table. The exit code is logged as COST_LOG task_exit_code.
+        Boolean fail_task_if_command_fails = true
+    }
+
+    parameter_meta {
+        # Cromwell passes the gs:// paths, and the command copies the files, so the copy can be timed and logged
+        cram: {
+            localization_optional: true
+        }
+        crai: {
+            localization_optional: true
+        }
     }
 
     # In addition to the CRAM, reference and catalog, the disk must store ExpansionHunter's per-contig temp output files,
@@ -98,11 +137,51 @@ task ExpansionHunter {
     command <<<
         set -euxo pipefail
 
-        # ExpansionHunter looks for the index at <reads>.crai, but Cromwell localizes each File to a folder that mirrors
-        # its bucket path, so a .crai stored in a different bucket folder than the CRAM wouldn't be found. Linking both
-        # to fixed names in the working directory puts the .crai where ExpansionHunter looks for it.
-        ln -s ~{cram} ~{cram_filename}
-        ln -s ~{crai} ~{cram_filename}.crai
+        # COST_LOG lines (see the comment at the top of this file). The VM details come from the Compute Engine metadata
+        # server, which is reachable from the VM even when it has no internet access.
+        log_cost() {
+            echo "COST_LOG $1 $2"
+        }
+        get_vm_metadata() {
+            curl -sf -H "Metadata-Flavor: Google" "http://metadata.google.internal/computeMetadata/v1/instance/$1" || echo unknown
+        }
+        # However the command ends, log its exit code, the end time and how long the VM has been running (the seconds
+        # since it booted, i.e. how long it has been billed so far, including VM startup, the image pull and Cromwell's
+        # copying of the reference and catalog, which all happen before this command starts), so that a failed
+        # attempt's cost can still be computed
+        log_task_end() {
+            local exit_code=$?
+            log_cost task_exit_code "$exit_code"
+            log_cost task_end_time "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            log_cost vm_uptime_seconds_at_task_end "$(awk '{print $1}' /proc/uptime)"
+        }
+        trap log_task_end EXIT
+        log_cost task_start_time "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+        log_cost vm_machine_type "$(get_vm_metadata machine-type | sed 's|.*/||')"
+        log_cost vm_zone "$(get_vm_metadata zone | sed 's|.*/||')"
+        log_cost vm_preemptible "$(get_vm_metadata scheduling/preemptible)"
+        log_cost vm_provisioning_model "$(get_vm_metadata scheduling/provisioning-model)"
+        log_cost vm_cpus "$(nproc)"
+        log_cost vm_memory_kb "$(awk '/MemTotal/ {print $2}' /proc/meminfo)"
+        log_cost cpus_requested ~{cpus}
+        log_cost memory_gb_requested ~{memory_gb}
+        log_cost expansion_hunter_threads ~{threads}
+        log_cost disk_size_gb_requested ~{disk_size_gb}
+        log_cost disk_type_requested ~{disk_type}
+        log_cost catalog_path ~{tandem_repeat_catalog}
+        log_cost catalog_loci "$(python3 -c 'import gzip, json, sys; path = sys.argv[1]; print(len(json.load(gzip.open(path, "rt") if path.endswith(".gz") else open(path))))' ~{tandem_repeat_catalog})"
+        log_cost disk_size_bytes_mounted "$(df -B1 --output=size . | tail -1 | tr -d ' ')"
+
+        # Copy the CRAM and its index to fixed names in the working directory, where ExpansionHunter looks for
+        # <reads>.crai. Every byte copied counts toward Nearline retrieval charges, and a preempted attempt copies the
+        # whole CRAM again.
+        CRAM_DOWNLOAD_START_SECONDS=$(date +%s.%N)
+        gcloud storage cp ~{"--billing-project=" + requester_pays_project} "~{cram}" ~{cram_filename}
+        gcloud storage cp ~{"--billing-project=" + requester_pays_project} "~{crai}" ~{cram_filename}.crai
+        log_cost cram_and_crai_download_seconds \
+            "$(awk -v start="$CRAM_DOWNLOAD_START_SECONDS" -v end="$(date +%s.%N)" 'BEGIN { printf "%.1f", end - start }')"
+        log_cost cram_bytes_downloaded "$(stat -c %s ~{cram_filename})"
+        log_cost crai_bytes_downloaded "$(stat -c %s ~{cram_filename}.crai)"
 
         # - --max-depth 150 is ExpansionHunter's default. It's set explicitly because builds of the fork from before
         #   2026-10-20 raised the default to 500 whenever --output-motif-composition was on, so a run that overrides
@@ -124,7 +203,7 @@ task ExpansionHunter {
 
         # ExpansionHunter resumes from a checkpoint only if its run signature (reads, reference,
         # catalog path and size, sex and genotyping options) matches that of the previous run. Naming the checkpoint
-        # folder after a hash of these inputs ensures that this condition is met. The CRAM's localized path is in the
+        # folder after a hash of these inputs ensures that this condition is met. The CRAM's gs:// path is in the
         # hash so that two CRAMs with the same file name in different bucket folders don't share a checkpoint.
         CHECKPOINT_KEY=$(printf '%s\n' "~{docker}" "~{cram}" "~{reference_fasta}" "~{tandem_repeat_catalog}" \
             "$(md5sum < ~{tandem_repeat_catalog})" "${EXPANSION_HUNTER_ARGS[*]}" | sha256sum | cut -c 1-12)
@@ -150,6 +229,7 @@ task ExpansionHunter {
                 CHECKPOINT_WAIT=$(( CHECKPOINT_WAIT * 2 ))
             fi
         done
+        log_cost resumed_from_checkpoint "$CHECKPOINT_FOUND"
         if [ "$CHECKPOINT_FOUND" = "yes" ]; then
             echo "Found a checkpoint from an earlier attempt, resuming: $CHECKPOINT_URL"
             gcloud storage cp "${CHECKPOINT_URL}*" .
@@ -194,14 +274,18 @@ task ExpansionHunter {
         echo "Checkpoint uploader running as $CHECKPOINT_UPLOADER_PID, every ~{checkpoint_interval_seconds}s, to $CHECKPOINT_URL"
 
         # --resume is passed whether or not a checkpoint was restored: with nothing to resume from, ExpansionHunter
-        # starts from the beginning and keeps its --resume files up to date as it goes.
+        # starts from the beginning and keeps its --resume files up to date as it goes. /usr/bin/time writes its CPU
+        # time and peak memory to stderr.
+        EXPANSION_HUNTER_START_SECONDS=$(date +%s.%N)
         /usr/bin/time --verbose ExpansionHunter "${EXPANSION_HUNTER_ARGS[@]}" \
-            --threads 4 \
+            --threads ~{threads} \
             --resume \
             --reference ~{reference_fasta} \
             --reads ~{cram_filename} \
             --variant-catalog ~{tandem_repeat_catalog} \
             --output-prefix ~{output_prefix}
+        log_cost expansion_hunter_seconds \
+            "$(awk -v start="$EXPANSION_HUNTER_START_SECONDS" -v end="$(date +%s.%N)" 'BEGIN { printf "%.1f", end - start }')"
 
         touch stop_checkpoint_uploader
         wait $CHECKPOINT_UPLOADER_PID
@@ -209,6 +293,7 @@ task ExpansionHunter {
         ls -lhrt
 
         gcloud storage cp ~{output_prefix}.json.gz ~{output_dir}/
+        log_cost output_json_bytes "$(stat -c %s ~{output_prefix}.json.gz)"
 
         # The json.gz is in the bucket, so the checkpoint is no longer needed
         gcloud storage rm "${CHECKPOINT_URL}**" || echo "Could not delete the checkpoint folder $CHECKPOINT_URL"
@@ -216,13 +301,18 @@ task ExpansionHunter {
 
     output {
         String json_path = "~{output_dir}/~{output_prefix}.json.gz"
+        # the task's logs, with the COST_LOG lines and /usr/bin/time numbers, for
+        # benchmark_expansion_hunter_costs_by_catalog_and_resources.wdl to summarize
+        File task_stdout = stdout()
+        File task_stderr = stderr()
     }
 
     runtime {
         docker: docker
-        cpu: 2
-        memory: "13 GB"
-        disks: "local-disk ~{disk_size_gb} HDD"
+        cpu: cpus
+        memory: "~{memory_gb} GB"
+        disks: "local-disk ~{disk_size_gb} ~{disk_type}"
         preemptible: preemptible_tries
+        continueOnReturnCode: !fail_task_if_command_fails
     }
 }

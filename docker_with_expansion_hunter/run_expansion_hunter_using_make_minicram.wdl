@@ -32,6 +32,10 @@ workflow RunExpansionHunterUsingMakeMinicram {
         Int checkpoint_interval_seconds = 600
         Int? make_minicram_disk_size_gb
         Int? expansion_hunter_disk_size_gb
+        String expansion_hunter_disk_type = "HDD"
+        Int expansion_hunter_cpus = 2
+        Int expansion_hunter_memory_gb = 13
+        Int expansion_hunter_threads = 4
         Int preemptible_tries = 3
     }
 
@@ -47,6 +51,10 @@ workflow RunExpansionHunterUsingMakeMinicram {
         requester_pays_project: "Google Cloud project to bill when reading the CRAM from a requester-pays bucket"
         make_minicram_disk_size_gb: "Overrides the minicram step's disk size, which defaults to 3x the CRAM size plus the reference and catalog. That's enough for a catalog with loci spread across the genome, which touches most of the CRAM's containers"
         expansion_hunter_disk_size_gb: "Overrides the ExpansionHunter step's disk size, which defaults to the size of the inputs plus 10 GB. That's enough for catalogs of up to ~1M loci. The whole 5.6M-locus TRExplorer catalog needs ~25 GB more than the inputs"
+        expansion_hunter_disk_type: "'HDD' or 'SSD' for the ExpansionHunter step. SSD has a high minimum throughput at any size, for a few cents more per run"
+        expansion_hunter_cpus: "Number of CPUs of the ExpansionHunter VM"
+        expansion_hunter_memory_gb: "Memory of the ExpansionHunter VM, in GB. Google Batch picks the cheapest machine type with at least this much"
+        expansion_hunter_threads: "ExpansionHunter --threads. Can be more than expansion_hunter_cpus, so that threads waiting on reads don't leave CPUs idle"
     }
 
     String output_dir = sub(output_bucket, "/+$", "")
@@ -82,6 +90,10 @@ workflow RunExpansionHunterUsingMakeMinicram {
             docker = docker,
             checkpoint_interval_seconds = checkpoint_interval_seconds,
             disk_size_gb_override = expansion_hunter_disk_size_gb,
+            disk_type = expansion_hunter_disk_type,
+            cpus = expansion_hunter_cpus,
+            memory_gb = expansion_hunter_memory_gb,
+            threads = expansion_hunter_threads,
             preemptible_tries = preemptible_tries,
     }
 
@@ -171,6 +183,10 @@ task RunExpansionHunter {
         String docker
         Int checkpoint_interval_seconds
         Int? disk_size_gb_override
+        String disk_type
+        Int cpus
+        Int memory_gb
+        Int threads
         Int preemptible_tries
     }
 
@@ -289,7 +305,7 @@ task RunExpansionHunter {
         # --resume is passed whether or not a checkpoint was restored: with nothing to resume from, ExpansionHunter
         # starts from the beginning and keeps its --resume files up to date as it goes.
         /usr/bin/time --verbose ExpansionHunter "${EXPANSION_HUNTER_ARGS[@]}" \
-            --threads 4 \
+            --threads ~{threads} \
             --resume \
             --reference ~{reference_fasta} \
             --reads ~{minicram_filename} \
@@ -313,9 +329,9 @@ task RunExpansionHunter {
 
     runtime {
         docker: docker
-        cpu: 2
-        memory: "13 GB"
-        disks: "local-disk ~{disk_size_gb} HDD"
+        cpu: cpus
+        memory: "~{memory_gb} GB"
+        disks: "local-disk ~{disk_size_gb} ~{disk_type}"
         preemptible: preemptible_tries
     }
 }

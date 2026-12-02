@@ -98,7 +98,21 @@ HEADER_FIELDS = [
     "HemiAlleleMax",
     "UniqueAlleleLengths",
     "NumCalledAlleles",
+    "ShortAlleleMin",
+    "ShortAlleleMode",
+    "ShortAlleleStdev",
+    "ShortAlleleMedian",
+    "ShortAlleleNumCalledAlleles",
+    "HemiAlleleMin",
+    "HemiAlleleMode",
+    "HemiAlleleStdev",
+    "HemiAlleleMedian",
+    "HemiAlleleNumCalledAlleles",
 ]
+
+# The statistics that compute_allele_size_statistics returns, which the ShortAllele* and HemiAllele* columns repeat for
+# the shorter allele of each sample and for the hemizygous alleles
+ALLELE_SIZE_STATISTICS = ["Min", "Mode", "Stdev", "Median", "99thPercentile", "Max", "NumCalledAlleles"]
 
 
 def load_vcf_trid_metadata(tsv_path):
@@ -183,6 +197,30 @@ def _format_decimal(value):
     return round(float(value), 2)
 
 
+def compute_allele_size_statistics(allele_sizes, column_prefix=""):
+    """Returns the ALLELE_SIZE_STATISTICS of a list of allele sizes, formatted as in the output table.
+
+    Args:
+        allele_sizes (list): the allele sizes, at least one.
+        column_prefix (str): prefix of the returned keys, e.g. "ShortAllele".
+
+    Returns:
+        dict: column name -> value. The mode is the smallest of the most common sizes, and the standard deviation is
+        the population standard deviation.
+    """
+    allele_counts = collections.Counter(allele_sizes)
+    highest_count = max(allele_counts.values())
+    return {
+        f"{column_prefix}Min": int(min(allele_sizes)),
+        f"{column_prefix}Mode": min(size for size, count in allele_counts.items() if count == highest_count),
+        f"{column_prefix}Stdev": f"{np.std(allele_sizes):.2f}",
+        f"{column_prefix}Median": _format_decimal(np.median(allele_sizes)),
+        f"{column_prefix}99thPercentile": _format_decimal(np.percentile(allele_sizes, 99)),
+        f"{column_prefix}Max": int(max(allele_sizes)),
+        f"{column_prefix}NumCalledAlleles": len(allele_sizes),
+    }
+
+
 def compute_histograms(allele_sizes, alleles_by_sample_id, partially_called_sample_ids=()):
     """Compute allele size and biallelic histogram strings.
 
@@ -244,7 +282,6 @@ def compute_row(locus_id, motif, allele_sizes, alleles_by_sample_id, interval=""
         return None
 
     allele_sizes = sorted(allele_sizes)
-    allele_counts = collections.Counter(allele_sizes)
 
     short_alleles = []
     for sample_id, allele_list in alleles_by_sample_id.items():
@@ -263,15 +300,14 @@ def compute_row(locus_id, motif, allele_sizes, alleles_by_sample_id, interval=""
     # ShortAllele* needs at least one fully observed genotype. Every sample at this locus
     # having a partial call leaves short_alleles empty, in which case these columns are ""
     # rather than a statistic computed from half-observed genotypes.
-    short_allele_99th_percentile = _format_decimal(np.percentile(short_alleles, 99)) if short_alleles else ""
-    short_allele_max = int(max(short_alleles)) if short_alleles else ""
+    short_allele_statistics = (compute_allele_size_statistics(short_alleles, "ShortAllele") if short_alleles
+                               else {f"ShortAllele{statistic}": "" for statistic in ALLELE_SIZE_STATISTICS})
 
     # Hemi* columns cover hemizygous calls at chrX/chrY loci: male samples whose genotype was a
     # single measured allele. That leaves out a male diploid call in a pseudoautosomal region, and
     # a partial call, whose second allele just wasn't measured. This way they aren't diluted by the
     # female diploid calls that ShortAllele*/AlleleSize* mix in for chrX.
-    hemi_allele_99th_percentile = ""
-    hemi_allele_max = ""
+    hemi_alleles = []
     chrom = locus_id.split("-", 1)[0]
     if sample_id_to_sex and chrom in ("X", "Y"):
         hemi_alleles = [
@@ -281,9 +317,8 @@ def compute_row(locus_id, motif, allele_sizes, alleles_by_sample_id, interval=""
             and sample_id not in partially_called_sample_ids
             and len(allele_list) == 1
         ]
-        if hemi_alleles:
-            hemi_allele_99th_percentile = _format_decimal(np.percentile(hemi_alleles, 99))
-            hemi_allele_max = int(max(hemi_alleles))
+    hemi_allele_statistics = (compute_allele_size_statistics(hemi_alleles, "HemiAllele") if hemi_alleles
+                              else {f"HemiAllele{statistic}": "" for statistic in ALLELE_SIZE_STATISTICS})
 
     return {
         "LocusId": locus_id,
@@ -293,19 +328,11 @@ def compute_row(locus_id, motif, allele_sizes, alleles_by_sample_id, interval=""
         "TRID": trid,
         "AlleleSizeHistogram": allele_histogram,
         "BiallelicHistogram": biallelic_histogram,
-        "Min": int(min(allele_sizes)),
-        "Mode": min(size for size, count in allele_counts.items() if count == allele_counts.most_common(1)[0][1]),
         "Mean": f"{np.mean(allele_sizes):.2f}",
-        "Stdev": f"{np.std(allele_sizes):.2f}",
-        "Median": _format_decimal(np.median(allele_sizes)),
-        "99thPercentile": _format_decimal(np.percentile(allele_sizes, 99)),
-        "Max": int(max(allele_sizes)),
-        "ShortAllele99thPercentile": short_allele_99th_percentile,
-        "ShortAlleleMax": short_allele_max,
-        "HemiAllele99thPercentile": hemi_allele_99th_percentile,
-        "HemiAlleleMax": hemi_allele_max,
         "UniqueAlleleLengths": len(set(allele_sizes)),
-        "NumCalledAlleles": len(allele_sizes),
+        **compute_allele_size_statistics(allele_sizes),
+        **short_allele_statistics,
+        **hemi_allele_statistics,
     }
 
 

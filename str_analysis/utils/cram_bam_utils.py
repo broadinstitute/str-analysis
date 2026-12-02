@@ -7,6 +7,7 @@ import os
 import pysam
 import re
 import tempfile
+import time
 
 from google.cloud import storage
 
@@ -300,6 +301,9 @@ class IntervalReader:
 		self._total_byte_ranges_loaded_from_cram = 0
 		self._total_containers_loaded_from_cram = 0
 		self._total_bytes_loaded_from_cram = 0
+		# Wall-clock seconds spent inside _read_bytes, i.e. reading CRAM bytes (over the network for gs:// inputs), so
+		# callers can tell download time apart from the time spent decoding and writing reads
+		self._total_seconds_loading_from_cram = 0.0
 		# Bytes pulled over the network for the INDEX itself. parse_crai_index accepts a gs:// path and fetches the
 		# .crai on its own, so an index that was never localized is still real egress -- and for a small catalog it is
 		# not negligible (the 36.7Gb HG002 CRAI is 1.2Mb, which is 2.4% of a 50Mb fetch). Counted only for a remote
@@ -382,6 +386,14 @@ class IntervalReader:
 		This is only works for CRAM and not for BAM files.
 		"""
 		return self._total_bytes_loaded_from_cram
+
+	def get_total_seconds_loading_from_cram(self):
+		"""Returns the wall-clock seconds spent reading bytes from the input CRAM so far (over the network for gs://).
+
+		Cache hits cost no time here, since they never reach _read_bytes. This only works for CRAM and not for BAM
+		files, which are read through htslib.
+		"""
+		return self._total_seconds_loading_from_cram
 
 	def get_peak_dedup_window_size(self):
 		"""Returns the largest number of read keys save_to_file held at once while deduplicating its output.
@@ -916,12 +928,14 @@ class IntervalReader:
 		This is the only place bytes actually come off the wire, so the counters it maintains are what
 		--output-data-transfer-stats reports; cache hits deliberately never reach here.
 		"""
+		read_start_time = time.time()
 		if self._is_file_in_google_storage:
 			byte_range = get_byte_range_from_google_storage(
 				self._cram_or_bam_path, start, end, client=self._storage_client)
 		else:
 			self._cram_or_bam_file.seek(start)
 			byte_range = self._cram_or_bam_file.read(end - start)
+		self._total_seconds_loading_from_cram += time.time() - read_start_time
 
 		self._total_byte_ranges_loaded_from_cram += 1
 		self._total_bytes_loaded_from_cram += len(byte_range)

@@ -98,6 +98,8 @@ docker run -it weisburd/str-analysis:latest
 ## TRGT and LPS Processing
 
 - **combine_single_sample_LPS_to_allele_histograms** - Takes one or more tables of LPS (longest pure segment) scores and combines them into per-locus allele histograms. Useful for aggregating genotype data across large cohorts.
+- **check_TRGT_vcf_for_pathogenic_XYLT1_expansions** - Takes one or more TRGT VCFs (hg38) and reports the size of the disease-relevant (TCC)n(GCC)n repeat in the XYLT1 promoter for each allele, labeling it as normal, intermediate or pathogenic-range. A dedicated script is needed because this repeat sits within 238 bp of sequence that is missing from hg38, so TRGT allele lengths at this locus make every sample look expanded.
+- **check_TRGT_vcf_for_pathogenic_RFC1_expansions** - Takes one or more TRGT VCFs (hg38, hg19 or CHM13) genotyped with a catalog that includes the standard RFC1 locus definition, counts the repeat units of each motif in every RFC1 allele sequence, and outputs a JSON file listing samples with pathogenic expansions on both alleles (pathogenic motifs at the pathogenic size, as annotated by STRchive), carriers of one allele with an outlier expansion of pathogenic or uncertain significance motifs, and samples with such expansions on both alleles.
 - **convert_multisample_LPS_table_to_allele_frequency_histograms** - Takes a wide-format TSV of multisample LPS genotypes (one column per sample, allele sizes as comma-separated pairs) and outputs a per-locus summary table with allele frequency histograms and statistics (min, max, mean, median, mode, stdev, percentiles).
 
 ---

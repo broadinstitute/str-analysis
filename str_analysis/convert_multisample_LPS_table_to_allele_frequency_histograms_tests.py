@@ -126,6 +126,24 @@ class Tests(unittest.TestCase):
 
         self.assertEqual(row["HemiAlleleMax"], "")
         self.assertEqual(row["HemiAllele99thPercentile"], "")
+        self.assertEqual(row["HemiAlleleMin"], "")
+        self.assertEqual(row["HemiAlleleNumCalledAlleles"], "")
+
+    def test_short_and_hemi_allele_columns_have_every_statistic(self):
+        # Shorter alleles: s1 5, s2 7, s3 8, s4 8. Hemizygous alleles: s1 5 and s2 7 (the two males with one allele).
+        row = compute_row("X-1000-1020-CAG", "CAG", [5, 7, 8, 9, 8, 11],
+                          {"s1": [5], "s2": [7], "s3": [8, 9], "s4": [8, 11]},
+                          sample_id_to_sex={"s1": "male", "s2": "male", "s3": "female", "s4": "female"})
+
+        self.assertEqual((row["ShortAlleleMin"], row["ShortAlleleMode"], row["ShortAlleleMedian"], row["ShortAlleleMax"],
+                          row["ShortAlleleNumCalledAlleles"]), (5, 8, 7.5, 8, 4))
+        self.assertEqual(row["ShortAlleleStdev"], "1.22")
+        self.assertEqual((row["HemiAlleleMin"], row["HemiAlleleMode"], row["HemiAlleleMedian"], row["HemiAlleleMax"],
+                          row["HemiAlleleNumCalledAlleles"]), (5, 5, 6, 7, 2))
+        self.assertEqual(row["HemiAlleleStdev"], "1.00")
+        # the statistics of all alleles are computed the same way
+        self.assertEqual((row["Min"], row["Mode"], row["Median"], row["Max"], row["Stdev"], row["NumCalledAlleles"]),
+                         (5, 8, 8, 11, "1.83", 6))
 
     def test_missing_allele_sizes(self):
         rows = run_converter(

@@ -82,10 +82,10 @@ def extract_allele_sequences_from_locus_json(locus_json):
     if len(genotype_fields) > 2:
         return make_row(locus_id, extraction_status=EXTRACTION_MULTIALLELIC)
 
-    # A homozygous call carries ONE consensus for its two identical alleles (both the full genotyper and the fast
-    # path do this -- see "Homozygous calls get a single consensus" in HtsLowMemStreamingHelpers.cpp), so
-    # "one sequence per allele" and "one sequence for an N-ploid homozygous call" are both valid shapes. Anything
-    # else is unexpected and is treated as no data rather than guessed at.
+    # ExpansionHunter writes one consensus per allele, so a homozygous call repeats its consensus. Earlier versions
+    # wrote ONE consensus for a homozygous call's identical alleles, so "one sequence per allele" and "one sequence
+    # for an N-ploid homozygous call" are both valid shapes. Anything else is unexpected and is treated as no data
+    # rather than guessed at.
     consensus_sequences = variant_json.get("ConsensusSequences")
     is_homozygous = len(set(genotype_fields)) == 1
     if not consensus_sequences or not (
@@ -97,8 +97,8 @@ def extract_allele_sequences_from_locus_json(locus_json):
     sequences = list(consensus_sequences)
     statuses = [CALLED] * len(sequences)
     if len(sequences) == 1:
-        # Either a homozygous diploid call (one consensus covering both identical alleles) or a haploid call (male
-        # chrX/chrY outside the PAR). The truth set stores HEMI loci as a duplicated diploid genotype, and
+        # Either a haploid call (male chrX/chrY outside the PAR) or, from an earlier ExpansionHunter version, a
+        # homozygous diploid call (one consensus covering both identical alleles). The truth set stores HEMI loci as a duplicated diploid genotype, and
         # add_tool_results_columns.py mirrors that for the repeat-count columns, so duplicate here too rather than
         # leaving Allele 2 as a no-call -- which would drop every homozygous locus from the benchmark.
         sequences.append(sequences[0])
