@@ -45,7 +45,7 @@ workflow RunExpansionHunter {
     parameter_meta {
         cram: "Input CRAM. The task copies it to the VM itself rather than through Cromwell, so that it can log the copy's duration and size"
         crai: "Index of the input CRAM"
-        requester_pays_project: "Google Cloud project to bill when copying the CRAM and its index from a requester-pays bucket"
+        requester_pays_project: "Google Cloud project to bill when copying the CRAM and its index from a requester-pays bucket. Defaults to the project that the VM runs in"
         reference_fasta: "Reference genome FASTA that the CRAM was aligned to"
         reference_fasta_fai: "Index of reference_fasta. It must be in the same bucket folder as reference_fasta"
         tandem_repeat_catalog: "ExpansionHunter variant catalog (.json or .json.gz)"
@@ -169,15 +169,38 @@ task ExpansionHunter {
         log_cost disk_size_gb_requested ~{disk_size_gb}
         log_cost disk_type_requested ~{disk_type}
         log_cost catalog_path ~{tandem_repeat_catalog}
-        log_cost catalog_loci "$(python3 -c 'import gzip, json, sys; path = sys.argv[1]; print(len(json.load(gzip.open(path, "rt") if path.endswith(".gz") else open(path))))' ~{tandem_repeat_catalog})"
+        # The loci are counted without loading the catalog into memory, since the whole 5.6M-locus TRExplorer catalog
+        # doesn't fit in 13 GB once parsed. Every locus has one "LocusId" key, and splitting the text at each { puts at
+        # most one locus on a line, even if the catalog is written as a single line. gzip -cdf also reads a catalog
+        # that isn't gzipped.
+        log_cost catalog_loci "$(gzip -cdf ~{tandem_repeat_catalog} | tr '{' '\n' | grep -c '"LocusId"')"
         log_cost disk_size_bytes_mounted "$(df -B1 --output=size . | tail -1 | tr -d ' ')"
 
         # Copy the CRAM and its index to fixed names in the working directory, where ExpansionHunter looks for
         # <reads>.crai. Every byte copied counts toward Nearline retrieval charges, and a preempted attempt copies the
         # whole CRAM again.
+        #
+        # A requester-pays bucket needs a Google Cloud project to bill. That's requester_pays_project when it's set.
+        # Otherwise, the copy is first tried without a project, and if it fails because the bucket is requester-pays,
+        # it's repeated with the project that this VM runs in, which is the project Cromwell bills when it copies
+        # input files itself. The VM's project isn't passed to every copy because Cloud Storage would then bill it for
+        # buckets that aren't requester-pays too.
+        REQUESTER_PAYS_PROJECT="~{requester_pays_project}"
+        copy_from_bucket_to_vm() {
+            if [ -n "$REQUESTER_PAYS_PROJECT" ]; then
+                gcloud storage cp --billing-project="$REQUESTER_PAYS_PROJECT" "$1" "$2"
+            elif ! gcloud storage cp "$1" "$2" 2> gcloud_storage_cp_stderr.txt; then
+                cat gcloud_storage_cp_stderr.txt >&2
+                grep -qi "requester pays" gcloud_storage_cp_stderr.txt || return 1
+                local vm_project
+                vm_project=$(curl -sf -H "Metadata-Flavor: Google" http://metadata.google.internal/computeMetadata/v1/project/project-id)
+                echo "$1 is in a requester-pays bucket and requester_pays_project isn't set, billing the VM's project: $vm_project"
+                gcloud storage cp --billing-project="$vm_project" "$1" "$2"
+            fi
+        }
         CRAM_DOWNLOAD_START_SECONDS=$(date +%s.%N)
-        gcloud storage cp ~{"--billing-project=" + requester_pays_project} "~{cram}" ~{cram_filename}
-        gcloud storage cp ~{"--billing-project=" + requester_pays_project} "~{crai}" ~{cram_filename}.crai
+        copy_from_bucket_to_vm "~{cram}" ~{cram_filename}
+        copy_from_bucket_to_vm "~{crai}" ~{cram_filename}.crai
         log_cost cram_and_crai_download_seconds \
             "$(awk -v start="$CRAM_DOWNLOAD_START_SECONDS" -v end="$(date +%s.%N)" 'BEGIN { printf "%.1f", end - start }')"
         log_cost cram_bytes_downloaded "$(stat -c %s ~{cram_filename})"
