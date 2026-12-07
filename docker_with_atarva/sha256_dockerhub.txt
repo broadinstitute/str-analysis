@@ -1,1 +1,1 @@
-weisburd/str-analysis-with-atarva@sha256:fcf378fa318e0cb0d9658bc7aa61750b4185e14bed8cc216e93a003a1eb11068
+weisburd/str-analysis-with-atarva@sha256:c1e190752bca815a572d8edb57663be79f4c6b9e57ca5dc60da2d6ab1f9aeca0
