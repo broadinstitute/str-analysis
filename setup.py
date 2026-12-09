@@ -60,6 +60,7 @@ setup(
             'make_minicram_for_expansion_hunter = str_analysis.make_minicram_for_expansion_hunter:main',
             'filter_out_loci_with_Ns_in_flanks = str_analysis.filter_out_loci_with_Ns_in_flanks:main',
             'extract_trid_metadata_from_TRGT_vcf = str_analysis.extract_trid_metadata_from_TRGT_vcf:main',
+            'check_TRGT_vcf_for_pathogenic_RFC1_expansions = str_analysis.check_TRGT_vcf_for_pathogenic_RFC1_expansions:main',
         ],
     },
     long_description_content_type="text/markdown",

@@ -157,6 +157,19 @@ task ExpansionHunter {
         }
         trap log_task_end EXIT
         log_cost task_start_time "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+
+        # Check that this task can write a file to the output bucket and delete it, so that a missing permission fails
+        # the task now rather than after ExpansionHunter has run for hours. Deleting is needed to update the
+        # checkpoint files, to delete them at the end, and to replace a json.gz left there by an earlier run.
+        OUTPUT_BUCKET_TEST_FILENAME=~{output_prefix}.test_of_output_bucket_write_and_delete_permissions.txt
+        echo "test" > "$OUTPUT_BUCKET_TEST_FILENAME"
+        if ! gcloud storage cp "$OUTPUT_BUCKET_TEST_FILENAME" ~{output_dir}/ \
+                || ! gcloud storage rm "~{output_dir}/$OUTPUT_BUCKET_TEST_FILENAME"; then
+            echo "ERROR: could not write a test file to ~{output_dir}/ and then delete it. The account this task runs as needs a role on the bucket that allows both, such as Storage Object User." >&2
+            exit 1
+        fi
+        rm "$OUTPUT_BUCKET_TEST_FILENAME"
+
         log_cost vm_machine_type "$(get_vm_metadata machine-type | sed 's|.*/||')"
         log_cost vm_zone "$(get_vm_metadata zone | sed 's|.*/||')"
         log_cost vm_preemptible "$(get_vm_metadata scheduling/preemptible)"

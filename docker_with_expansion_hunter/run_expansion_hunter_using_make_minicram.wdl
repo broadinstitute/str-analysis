@@ -135,6 +135,19 @@ task MakeMinicram {
     command <<<
         set -euxo pipefail
 
+        # Check that this task can write a file to the output bucket and delete it, so that a missing permission fails
+        # the workflow now rather than after the minicram is made or ExpansionHunter has run for hours. Deleting is
+        # needed by the RunExpansionHunter task to update the checkpoint files, to delete them at the end, and to
+        # replace a json.gz left there by an earlier run.
+        OUTPUT_BUCKET_TEST_FILENAME=~{minicram_filename}.test_of_output_bucket_write_and_delete_permissions.txt
+        echo "test" > "$OUTPUT_BUCKET_TEST_FILENAME"
+        if ! gcloud storage cp "$OUTPUT_BUCKET_TEST_FILENAME" ~{output_dir}/ \
+                || ! gcloud storage rm "~{output_dir}/$OUTPUT_BUCKET_TEST_FILENAME"; then
+            echo "ERROR: could not write a test file to ~{output_dir}/ and then delete it. The account this task runs as needs a role on the bucket that allows both, such as Storage Object User." >&2
+            exit 1
+        fi
+        rm "$OUTPUT_BUCKET_TEST_FILENAME"
+
         # make_minicram_for_expansion_hunter keeps the CRAM byte ranges it downloads in temp files. 
         # Put them on the task's disk rather than on the container's small boot disk.
         export TMPDIR="$(pwd)/tmp"
