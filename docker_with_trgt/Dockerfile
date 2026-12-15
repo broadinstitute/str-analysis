@@ -125,9 +125,9 @@ RUN wget -q https://github.com/PacificBiosciences/trgt-lps/releases/download/0.1
 # install strict-lps (https://github.com/bw2/strict-lps): install Rust/cargo, build it from source, then remove
 # Rust/cargo. It is built here rather than downloaded as the release's static Linux binary, because that binary uses
 # the musl C library, whose memory allocation can be slower when many threads allocate at once, which strict-lps does
-# for every VCF record; this build uses the image's standard C library. It is pinned to an exact commit (v0.1) for the
+# for every VCF record; this build uses the image's standard C library. It is pinned to an exact commit (v0.3.0) for the
 # same reason as TRGT above, and kept in its own step so that changing it doesn't rebuild TRGT.
-ENV STRICT_LPS_COMMIT="9736fa1fc239a1d758c79472dd87596985085c7b"
+ENV STRICT_LPS_COMMIT="f483c9587211f6baac0cad1a52ed3b25ed25b8f5"
 RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal \
     && . "$HOME/.cargo/env" \
     && git clone https://github.com/bw2/strict-lps.git \
