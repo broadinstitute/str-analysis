@@ -1,1 +1,1 @@
-weisburd/str-analysis-with-longtr@sha256:6d5a914037db1885d8d5d47fcb6847cd9f702fa80eb425f104e3394fca286b78
+weisburd/str-analysis-with-longtr@sha256:16386b6d71fca7323755341adfe6b232876c6b046a1e933fe1f220a58b1c79d4
