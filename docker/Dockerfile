@@ -92,7 +92,7 @@ RUN wget -q https://github.com/Benson-Genomics-Lab/TRF/releases/download/v4.09.1
     && mv trf409.linux64 /usr/bin/trf
 
 
-RUN python3 -m pip install --no-cache-dir git+https://github.com/bw2/trviz@9068d9abc50ec9b8ba478505d3d19496e1f431b9 pyarrow
+RUN python3 -m pip install --no-cache-dir git+https://github.com/bw2/trviz@ff8097b4cfe8116d223297dfe980a41b991f2827 pyarrow
 
 ENV HTSLIB_CONFIGURE_OPTIONS="--enable-s3 --enable-gcs --enable-libcurl --with-libdeflate"
 # str-analysis version is injected at build time (CI passes the tested commit sha; defaults to main
