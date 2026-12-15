@@ -1,1 +1,1 @@
-weisburd/str-analysis-with-hipstr@sha256:f136ace6481e3b76cc1b041670de41a7ea026d6f8efeca39b09779174f6a25b8
+weisburd/str-analysis-with-hipstr@sha256:b321680075cac51957f6e03070c8ea3f805a95ba4f92f66da5e8a6738f5d4678
