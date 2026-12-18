@@ -4,10 +4,16 @@ TRGT VCFs (PacBio HiFi or ONT, single-sample or multi-sample) that were genotype
 standard RFC1 locus definition. It outputs a JSON file listing sample(s) with pathogenic expansions on both alleles
 (pathogenic RFC1 motifs, as annotated by STRchive, at STRchive's pathogenic size), implying candidate diagnoses, as
 well as all samples that carry one allele with an outlier expansion of pathogenic or uncertain significance motifs,
-or that have such expansions on both alleles without both being of pathogenic motif and size.
+or that have such expansions on both alleles without both being of pathogenic motif and size. Unlike
+check_for_pathogenic_RFC1_expansions.py for short-read ExpansionHunter output, it lists a candidate diagnosis only when
+both alleles reach pathogenic size.
 
 TRGT reports each allele's full sequence, so this script counts the repeat units of every motif on each allele and
-applies STRchive's size cutoffs, which short reads can't do.
+applies STRchive's size cutoffs, which short reads can't do. check_for_pathogenic_RFC1_expansions.py (in utils/ of
+https://github.com/bw2/ExpansionHunter) can't size the alleles, so it lists a sample under CandidateDiagnoses when both
+expanded alleles have pathogenic motifs. Here, such a sample is listed under BiallelicExpansionsOfUncertainSignificance
+unless both alleles reach pathogenic size. The two scripts use the same section names, so keep track of which script
+each entry came from when combining their outputs.
 
 Standard RFC1 locus definition:
     The repeat region of the RFC1 locus in Illumina's ExpansionHunter catalog, given to TRGT with any motif(s):
@@ -57,6 +63,15 @@ How a sample is called:
          VCF couldn't be read.
        Samples whose alleles are all NO OUTLIER EXPANSION are counted but not listed.
 
+A listed sample's MotifGenotypeCall joins its alleles' labels, shorter allele first, e.g. "NO OUTLIER EXPANSION /
+PATHOGENIC EXPANSION". check_for_pathogenic_RFC1_expansions.py words its calls as call_non_ref_motifs.py does:
+    - Its PATHOGENIC MOTIF covers both PATHOGENIC EXPANSION and PATHOGENIC MOTIF BELOW PATHOGENIC SIZE.
+    - Its REFERENCE MOTIF and NON-REFERENCE SHORT ALLELE are alleles that would be NO OUTLIER EXPANSION here.
+    - Its MIXED PATHOGENIC AND UNCERTAIN SIGNIFICANCE MOTIFS and MOTIF OF UNCERTAIN SIGNIFICANCE describe the same motif
+      mix as the labels spelled the same way here.
+That script labels expanded alleles from ReadLength // 5 repeat units on (about 30 for 150 bp reads), so it also
+labels non-reference alleles that are NO OUTLIER EXPANSION here.
+
 The default of 100 repeat units for step 2 comes from the RFC1 alleles of 2,930 GREGoR long-read samples (2,645
 PacBio and 285 ONT) genotyped with TRGT: 97.5% of their 5,860 alleles have fewer than 100 repeat units of pathogenic
 and uncertain significance motifs (median 0, 95th percentile 44, 99th percentile 419), so alleles with 100 or more
@@ -88,7 +103,7 @@ Limitations:
 
 Usage:
     python3 -m str_analysis.check_TRGT_vcf_for_pathogenic_RFC1_expansions sample1.vcf.gz [sample2.vcf.gz ...] \\
-        --output-path RFC1_expansion_check.json
+        --output-path RFC1_pathogenic_expansions.json
     python3 -m str_analysis.check_TRGT_vcf_for_pathogenic_RFC1_expansions --input-paths-file vcf_paths.txt --threads 8
 
 Inputs can be local or gs:// paths. A bgzipped VCF with a .tbi or .csi index is read with tabix (the htslib command),
@@ -104,6 +119,7 @@ import json
 import os
 import re
 import shutil
+import time
 
 from str_analysis.utils.trgt_vcf_utils import (
     check_if_header_line_declares_am_on_0_to_255_scale, is_gcs_path, parse_mean_methylation,
@@ -182,6 +198,11 @@ MIN_PATHOGENIC_SHARE_FOR_MIXED_MOTIFS_LABEL = 0.15
 DEFAULT_MIN_REPEAT_UNITS_OF_PATHOGENIC_OR_UNCERTAIN_SIGNIFICANCE_MOTIFS = 100
 
 VCF_SUFFIXES = (".vcf", ".vcf.gz", ".vcf.bgz")
+
+# Reading a gs:// file can time out when many are read at once. As in check_for_pathogenic_RFC1_expansions.py, a VCF
+# is read up to 4 times, pausing this many seconds after each failed attempt, before it is listed in
+# SamplesWithoutRFC1Call.
+READ_RETRY_PAUSES_SECONDS = (10, 20, 40)
 
 
 def get_rotation_key(motif):
@@ -585,19 +606,28 @@ def check_vcf(vcf_path, min_repeat_units_of_pathogenic_or_uncertain_significance
 
     Returns:
         list: one (section name or None, entry dict) tuple per sample, with the sample's name in the VCF header as
-            its SampleId. A VCF that couldn't be read, or that has no #CHROM line, gets one SAMPLES_WITHOUT_RFC1_CALL
-            entry whose SampleId is None.
+            its SampleId. A VCF that couldn't be read (after a pause following each failed attempt, see
+            READ_RETRY_PAUSES_SECONDS), or that has no #CHROM line, gets one SAMPLES_WITHOUT_RFC1_CALL entry
+            whose SampleId is None.
     """
-    try:
-        # With tabix, only the records that overlap the first base of a standard RFC1 region are read. That base is
-        # at the 0-based start + 1 in 1-based coordinates, and records with and without a padding base both cover it.
-        sample_ids, rfc1_records = find_sample_ids_and_standard_rfc1_records(read_vcf_header_and_records_in_intervals(
-            vcf_path, [(chromosome, start + 1, start + 1) for chromosome, start, _ in STANDARD_RFC1_REFERENCE_REGIONS]))
-    except (OSError, EOFError, UnicodeDecodeError, IndexError, ValueError) as e:
-        print(f"ERROR: couldn't read {vcf_path}: {type(e).__name__}: {e}")
-        return [(SAMPLES_WITHOUT_RFC1_CALL, {
-            "SampleId": None, "InputPath": vcf_path,
-            "Reason": f"The file couldn't be read: {type(e).__name__}: {e}"})]
+    for pause_seconds in READ_RETRY_PAUSES_SECONDS + (None,):
+        try:
+            # With tabix, only the records that overlap the first base of a standard RFC1 region are read. That base
+            # is at the 0-based start + 1 in 1-based coordinates, and records with and without a padding base both
+            # cover it.
+            sample_ids, rfc1_records = find_sample_ids_and_standard_rfc1_records(
+                read_vcf_header_and_records_in_intervals(vcf_path, [
+                    (chromosome, start + 1, start + 1) for chromosome, start, _ in STANDARD_RFC1_REFERENCE_REGIONS]))
+            break
+        except (OSError, EOFError, UnicodeDecodeError, IndexError, ValueError) as e:
+            if pause_seconds is None:
+                print(f"ERROR: couldn't read {vcf_path} after {len(READ_RETRY_PAUSES_SECONDS) + 1} attempts: "
+                      f"{type(e).__name__}: {e}")
+                return [(SAMPLES_WITHOUT_RFC1_CALL, {
+                    "SampleId": None, "InputPath": vcf_path,
+                    "Reason": f"The file couldn't be read: {type(e).__name__}: {e}"})]
+            print(f"WARNING: reading {vcf_path} failed ({type(e).__name__}: {e}); retrying in {pause_seconds}s")
+            time.sleep(pause_seconds)
     if sample_ids is None:
         return [(SAMPLES_WITHOUT_RFC1_CALL, {
             "SampleId": None, "InputPath": vcf_path, "Reason": "The file has no #CHROM header line"})]
@@ -737,8 +767,8 @@ def read_input_paths(parser, input_paths, input_paths_file):
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("-o", "--output-path",
-                        help="Output JSON (a local path). Default: RFC1_expansion_check.<N>_samples.json in the "
-                             "current directory, N being the number of samples checked")
+                        help="Output JSON (a local path). Default: RFC1_pathogenic_expansions.<N>_samples.json in "
+                             "the current directory, N being the number of samples checked")
     parser.add_argument("-t", "--threads", type=int, default=1,
                         help="Number of input VCFs to read at the same time (default: %(default)s)")
     parser.add_argument("--input-paths-file",
@@ -784,7 +814,7 @@ def main(argv=None):
         print(f"WARNING: {len(sample_ids_of_more_than_one_sample):,d} SampleId(s) are in the header of more than one "
               f"input VCF, so tell their entries apart by InputPath: {', '.join(sample_ids_of_more_than_one_sample)}")
     output = build_output(results, min_repeat_units)
-    output_path = args.output_path or f"RFC1_expansion_check.{len(results)}_samples.json"
+    output_path = args.output_path or f"RFC1_pathogenic_expansions.{len(results)}_samples.json"
     with open(output_path, "wt") as f:
         json.dump(output, f, indent=2)
         f.write("\n")

@@ -640,8 +640,9 @@ class CheckVcfTests(unittest.TestCase):
         vcf_path = os.path.join(self.temporary_directory.name, "SampleA.vcf.gz")
         with open(vcf_path, "wt") as f:
             f.write("this is not gzipped")
-        with contextlib.redirect_stdout(io.StringIO()):
+        with contextlib.redirect_stdout(io.StringIO()), mock.patch.object(rfc1.time, "sleep") as sleep:
             results = rfc1.check_vcf(vcf_path, 100)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [10, 20, 40])
         self.assertEqual(results[0][0], rfc1.SAMPLES_WITHOUT_RFC1_CALL)
         self.assertIsNone(results[0][1]["SampleId"])
         self.assertEqual(results[0][1]["InputPath"], vcf_path)
@@ -681,9 +682,19 @@ class CheckGcsVcfTests(unittest.TestCase):
         self.assertEqual(sorted(intervals), sorted([
             ("4", 39348425, 39348425), ("4", 39350045, 39350045), ("4", 39318078, 39318078)]))
 
+    def test_check_vcf_reads_a_gcs_vcf_again_after_a_timeout(self):
+        vcf_lines = make_vcf_lines([make_heterozygous_record("AAAAG" * 10, "AAGGG" * 500)])
+        with mock.patch.object(rfc1, "read_vcf_header_and_records_in_intervals",
+                               side_effect=[TimeoutError("Read timed out"), vcf_lines]) as read_vcf, \
+                mock.patch.object(rfc1.time, "sleep") as sleep, contextlib.redirect_stdout(io.StringIO()):
+            results = rfc1.check_vcf(self.GCS_VCF_PATH, 100)
+        self.assertEqual(read_vcf.call_count, 2)
+        sleep.assert_called_once_with(10)
+        self.assertEqual([section for section, _ in results], [rfc1.CARRIERS])
+
     def test_check_vcf_lists_a_gcs_vcf_that_cannot_be_read(self):
         with mock.patch.object(trgt_vcf_utils, "download_index_of_gcs_vcf", side_effect=PermissionError("HTTP 403")), \
-                contextlib.redirect_stdout(io.StringIO()):
+                mock.patch.object(rfc1.time, "sleep"), contextlib.redirect_stdout(io.StringIO()):
             results = rfc1.check_vcf(self.GCS_VCF_PATH, 100)
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0][0], rfc1.SAMPLES_WITHOUT_RFC1_CALL)
