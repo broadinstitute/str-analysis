@@ -8,23 +8,23 @@ The latest docker images:
 
 ```
 str-analysis python scripts:
-   weisburd/str-analysis@sha256:860bb3b23ad77a16d79c6215564e01a7eb4a7144624dd6bd1efaa050a1be1c2b
+   weisburd/str-analysis@sha256:ee0f734c93bdcded577ab95ec9338bfb30db68e1b9ae3e6ea6ba930700f722c8
 scripts + ExpansionHunter:
-   weisburd/str-analysis-with-expansion-hunter@sha256:9f7cea68b8054992ee32026e60685a632dcf7dffae4ddc6f929cb38112e81eda
+   weisburd/str-analysis-with-expansion-hunter@sha256:5dc0fab4be1048a16c37f5900d4d3847a35efdf89e1b27b052b0d1e1d98e34be
 scripts + TRGT:
-   weisburd/str-analysis-with-trgt@sha256:a12dbcc84d552e0301d737294f383152bc6da5435901a84ebcfed07e6e2b0081
+   weisburd/str-analysis-with-trgt@sha256:660bbab6ada0be2de6ed8409c3acd0d87a118a1915f135bbc61a1d2d048a27cf
 scripts + ATaRVa:
-   weisburd/str-analysis-with-atarva@sha256:256a9732a2dbb7d67359f1a8ac17d8aaf433a4888379d4d3ef8e1b2c264ce6a1
+   weisburd/str-analysis-with-atarva@sha256:02eaccbf3f2930ad58eb2ceaa9b4f8d3e6acaee9b5ecc08aa608b3ceead12401
 scripts + inquiSTR:
-   weisburd/str-analysis-with-inquistr@sha256:25373013681c60fb3e9514853fc7ffa629921178d2bb8d224aa74fe815cca3ca
+   weisburd/str-analysis-with-inquistr@sha256:29614ba781806c950195788fe87a860371165109f5d095c412b679b3edb35441
 scripts + HipSTR:
-   weisburd/str-analysis-with-hipstr@sha256:a0756d6612ece851abe39af806fcffd727b77861465a3b4adf8c3d58bcfe2787
+   weisburd/str-analysis-with-hipstr@sha256:2210271e65f837500cf9feaf55ff113d3d8536121851880ab4c1740591bbc864
 scripts + GangSTR:
-   weisburd/str-analysis-with-gangstr@sha256:291eb3e3c504acd8ad40df2d14afc286945fd7fbf43bd71e819f9a2dc1f57ba1
+   weisburd/str-analysis-with-gangstr@sha256:29c514b534c9bc7c44966d1d4446cdd840be950efc0ba7e206b49a611d8bdce4
 scripts + EnsembleTR:
-   weisburd/str-analysis-with-ensembletr@sha256:5bac11e61b5453680cbd671cec6893603eceb0d0f0987a70eaebbb1fe5cc917d
+   weisburd/str-analysis-with-ensembletr@sha256:5ab2713d99dff4c50147142bfd801f2ea4fcd336ab3c35f419f7dd7f00fbbe10
 scripts + LongTR:
-   weisburd/str-analysis-with-longtr@sha256:5fcfcff336093807b5f386069eb94d95332fd42b973c3d133653aff2088b03e6
+   weisburd/str-analysis-with-longtr@sha256:714237371a64b48d8f6711a9cff066585a41dfb3fa7315d801c228e543dcd2fb
 ```
 ---
 
