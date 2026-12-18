@@ -2832,6 +2832,84 @@
         "Inheritance": "AD"
     },
     {
+        "LocusId": "TAF1",
+        "LocusStructure": "(GAGGGA)*",
+        "ReferenceRegion": "chrX:70672951-70672979",
+        "RepeatUnit": "GAGGGA",
+        "VariantType": "RareRepeat",
+        "Gene": "TAF1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000147133",
+        "Diseases": [
+            {
+                "Symbol": "XDP",
+                "Name": "X-linked dystonia-parkinsonism",
+                "Inheritance": "XR",
+                "OMIM": "314250",
+                "PathogenicMin": 35,
+                "Note": "The pathogenic repeat lies within an SVA retrotransposon insertion that is absent from the reference genome. To date, all known cases are of Filipino descent."
+            }
+        ],
+        "MainReferenceRegion": "chrX:70672951-70672979",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "TAF1__X-70672904-70672981-AGAGGG",
+        "LocusStructure": "(AGAGGG)*",
+        "ReferenceRegion": "chrX:70672904-70672981",
+        "RepeatUnit": "AGAGGG",
+        "VariantType": "RareRepeat",
+        "Gene": "TAF1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000147133",
+        "Diseases": [
+            {
+                "Symbol": "XDP",
+                "Name": "X-linked dystonia-parkinsonism",
+                "Inheritance": "XR",
+                "OMIM": "314250",
+                "PathogenicMin": 35,
+                "Note": "The pathogenic repeat lies within an SVA retrotransposon insertion that is absent from the reference genome. To date, all known cases are of Filipino descent."
+            }
+        ],
+        "MainReferenceRegion": "chrX:70672904-70672981",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "TBC1D7",
+        "LocusStructure": "(GCC)*",
+        "ReferenceRegion": "chr6:13328734-13328764",
+        "RepeatUnit": "GCC",
+        "VariantType": "RareRepeat",
+        "Gene": "TBC1D7",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000145979",
+        "Diseases": [
+            {
+                "Symbol": "OPDM",
+                "Name": "Oculopharyngodistal myopathy",
+                "Inheritance": "AD",
+                "NormalMax": 60,
+                "PathogenicMin": 83
+            }
+        ],
+        "OfftargetRegions": [
+            "chr16:24740836-24741193",
+            "chr1:21502905-21503255",
+            "chr2:225449721-225450068",
+            "chr2:87141244-87141858",
+            "chr5:443175-443544",
+            "chr6:45390332-45390683",
+            "chr7:100291772-100292165",
+            "chr7:104654446-104654794",
+            "chrX:146993408-146993783",
+            "chrX:150151713-150152085",
+            "chrX:20008884-20009246"
+        ],
+        "MainReferenceRegion": "chr6:13328734-13328764",
+        "Inheritance": "AD"
+    },
+    {
         "LocusId": "TBP",
         "LocusStructure": "(GCA)*",
         "ReferenceRegion": "chr6:170870994-170871105",
