@@ -1,1 +1,1 @@
-weisburd/str-analysis-with-expansion-hunter@sha256:af34808faba3cb552636274a2cfc9c150bdbd0097111f4a6ebe19f8679a921da
+weisburd/str-analysis-with-expansion-hunter@sha256:32137b272cbbfa658793fee6784f9e5959a5dac13a5c28e80558b26fd8977f70
