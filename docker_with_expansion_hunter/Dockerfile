@@ -1,9 +1,13 @@
 FROM bitnami/minideb:bookworm
 
-RUN apt-get update && apt-get install --no-install-recommends --yes \
+# libcurl (and curl) come from bookworm-backports (8.14) rather than bookworm (7.88.1): with HTTP/2, libcurl 7.88.1
+# keeps ~10-14 MB for every seek htslib makes in a gs:// file and never frees it, so ExpansionHunter's seeking mode ran
+# out of memory. Measured 2026-12-18 on CNBP with its off-target regions (316 seeks): 4.75 GB peak RSS with 7.88.1,
+# 154 MB with 8.14.1.
+RUN echo 'deb http://deb.debian.org/debian bookworm-backports main' > /etc/apt/sources.list.d/bookworm-backports.list \
+    && apt-get update && apt-get install --no-install-recommends --yes \
     ca-certificates \
     wget \
-    curl \
     pkg-config \
     procps \
     git \
@@ -16,7 +20,6 @@ RUN apt-get update && apt-get install --no-install-recommends --yes \
     zlib1g-dev \
     dpkg-dev \
     libncurses5-dev \
-    libcurl4-openssl-dev \
     libbz2-dev \
     liblzma-dev \
     libgdbm-dev \
@@ -26,7 +29,8 @@ RUN apt-get update && apt-get install --no-install-recommends --yes \
     openssl \
     libffi-dev \
     parallel \
-    time
+    time \
+    && apt-get install --no-install-recommends --yes -t bookworm-backports libcurl4-openssl-dev curl
 
 # install htslib
 ENV HTSLIB_VERSION="1.20"
