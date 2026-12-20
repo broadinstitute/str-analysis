@@ -125,6 +125,9 @@ for json_path_without_offtargets, json_path_with_offtargets in json_path_pairs:
             print(f"ERROR: {locus_id} not found in {json_path_with_offtargets}")
             continue
         for key in record_without_offtargets.keys():
+            if key == "DiscoverOfftargetRegions":
+                # only in the without_offtargets catalogs: EH rejects it on loci that list OfftargetRegions
+                continue
             if key not in record_with_offtargets:
                 print(f"ERROR: {key} not found in {json_path_with_offtargets} {locus_id}")
                 continue
