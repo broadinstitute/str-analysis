@@ -1,1 +1,1 @@
-weisburd/str-analysis-with-gangstr@sha256:d4b0fe8dd95fc4fd99083fbe6e1dbe834e0a1d751d6a374d5c4e206602cdd95c
+weisburd/str-analysis-with-gangstr@sha256:c88d58a817b036b9fc719d60c47443fbd0ea9f342d7191e9dadfd5ad5dba5e4d
