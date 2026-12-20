@@ -13,7 +13,7 @@ There are four versions of the ExpansionHunter catalog: for GRCh38 and GRCh37, w
 [ExpansionHunter docs](https://github.com/Illumina/ExpansionHunter/blob/master/docs/04_VariantCatalogFiles.md) describe the `LocusId`, `LocusStructure`, `ReferenceRegion`, `VariantType`, `VariantId` and `OfftargetRegions` fields in more detail. 
 These fields modify ExpansionHunter behavior for each locus. 
 
-The catalogs without off-target regions set `"DiscoverOfftargetRegions": true` at each disease-associated locus whose smallest pathogenic allele (`PathogenicMin` × motif length) is at least 150 bp. With this flag, [bw2/ExpansionHunter](https://github.com/bw2/ExpansionHunter) finds off-target regions for each sample and adds a second genotype (`GenotypeWithOfftargetReads`) alongside the regular `Genotype`. Other ExpansionHunter versions ignore the field. 
+The catalogs without off-target regions set `"DiscoverOfftargetRegions": true` at each disease-associated locus whose smallest pathogenic allele (`PathogenicMin` × motif length) is at least 90 bp. With this flag, [bw2/ExpansionHunter](https://github.com/bw2/ExpansionHunter) finds off-target regions for each sample and adds a second genotype (`GenotypeWithOfftargetReads`) alongside the regular `Genotype`. Other ExpansionHunter versions ignore the field. 
 
 ExpansionHunter ignores extra fields in the locus definition, so I added reference information to the catalog in the fields listed below:
 
