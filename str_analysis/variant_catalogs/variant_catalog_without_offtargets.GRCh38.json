@@ -329,6 +329,10 @@
             "Repeat",
             "Repeat"
         ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
+        ],
         "TRExplorerV1": "3-63912684-63912714-GCA",
         "TRExplorerV2": "3-63912684-63912714-GCA",
         "Gene": "ATXN7",
@@ -365,6 +369,10 @@
         "VariantType": [
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
         ],
         "TRExplorerV1": "13-70139383-70139428-CTG",
         "TRExplorerV2": "13-70139383-70139428-CTG",
@@ -544,6 +552,11 @@
             "Repeat",
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false,
+            false
         ],
         "TRExplorerV1": "3-129172576-129172656-CAGG",
         "TRExplorerV2": "3-129172576-129172656-CAGG",
@@ -968,6 +981,10 @@
             "Repeat",
             "Repeat"
         ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
+        ],
         "TRExplorerV1": "9-69037286-69037304-GAA",
         "TRExplorerV2": "9-69037286-69037304-GAA",
         "Gene": "FXN",
@@ -1161,6 +1178,10 @@
         "VariantType": [
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
         ],
         "TRExplorerV1": "4-3074876-3074933-CAG",
         "TRExplorerV2": "4-3074876-3074933-CAG",
@@ -1361,6 +1382,10 @@
         "VariantType": [
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
         ],
         "TRExplorerV1": "20-2652733-2652757-GGCCTG",
         "TRExplorerV2": "20-2652733-2652757-GGCCTG",
@@ -1591,6 +1616,10 @@
         "VariantType": [
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
         ],
         "TRExplorerV1": "20-4699397-4699493-CCTCATGGTGGTGGCTGGGGGCAG",
         "TRExplorerV2": "20-4699397-4699493-CCTCATGGTGGTGGCTGGGGGCAG",

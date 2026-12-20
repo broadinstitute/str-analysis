@@ -307,6 +307,10 @@
             "Repeat",
             "Repeat"
         ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
+        ],
         "Gene": "ATXN7",
         "GeneRegion": "coding: polyglutamine",
         "GeneId": "ENSG00000163635",
@@ -341,6 +345,10 @@
         "VariantType": [
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
         ],
         "Gene": "ATXN8",
         "GeneRegion": "3'-UTR",
@@ -506,6 +514,11 @@
             "Repeat",
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false,
+            false
         ],
         "Gene": "CNBP",
         "GeneRegion": "intron",
@@ -898,6 +911,10 @@
             "Repeat",
             "Repeat"
         ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
+        ],
         "Gene": "FXN",
         "GeneRegion": "intron",
         "GeneId": "ENSG00000165060",
@@ -1077,6 +1094,10 @@
         "VariantType": [
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
         ],
         "Gene": "HTT",
         "GeneRegion": "coding: polyglutamine",
@@ -1263,6 +1284,10 @@
         "VariantType": [
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
         ],
         "Gene": "NOP56",
         "GeneRegion": "intron",
@@ -1463,6 +1488,10 @@
         "VariantType": [
             "Repeat",
             "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
         ],
         "ReferenceRegion": [
             "chr20:4680016-4680043",
