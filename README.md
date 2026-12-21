@@ -10,7 +10,7 @@ The latest docker images:
 str-analysis python scripts:
    weisburd/str-analysis@sha256:8e2422f3397274e9761a33ed52288640f8bd21093bd8276b2ad3fb015c6cbe8f
 scripts + ExpansionHunter:
-   weisburd/str-analysis-with-expansion-hunter@sha256:72a873544cf84bf1d0b1bd220537f6d19dffa1a0c2b6fb437fcf5c1459c0ccb5
+   weisburd/str-analysis-with-expansion-hunter@sha256:896ea5ab4caf52bf5b4cbe237dfcceafbe66952799bcbdc0ffd552926553eb95
 scripts + TRGT:
    weisburd/str-analysis-with-trgt@sha256:c21ce9c485e349b9aff277e5448cee8ee4cabf168e1a2b9226702156377189fd
 scripts + ATaRVa:
