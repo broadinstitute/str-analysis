@@ -1,1 +1,1 @@
-weisburd/str-analysis-with-ensembletr@sha256:07b9ff7146e4bfabceb1eb6727897de53b375dcb7d693385ef67cdb9ea382ea6
+weisburd/str-analysis-with-ensembletr@sha256:17bb6c17998ffc42b48269572378eb75b57286fdd6935a0f74ee0dcd45bc5b40
