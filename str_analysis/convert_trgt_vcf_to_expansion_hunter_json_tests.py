@@ -73,6 +73,25 @@ class Tests(unittest.TestCase):
                     #print(alelle2[1:], motif*num_repeats2)
                     self.assertEqual(alelle2[1:], motif*num_repeats2)
 
+    def test_allele_supported_only_by_flanking_reads_is_kept(self):
+        # TRGT v6 writes "." in ALLR for an allele supported only by flanking reads (SD=0); its AL length is still a call
+        header = VCF_CONTENTS1.split("#CHROM")[0].replace(
+            '##FORMAT=<ID=SD,', '##FORMAT=<ID=FD,Number=.,Type=Integer,Description="Flanking reads per allele">\n'
+                                '##FORMAT=<ID=SD,')
+        record = ("chr1\t1075852\t.\tC\t<A1>,<A2>\t0\t.\tTRID=1-1075852-1079425-GGCTATGGGGA;END=1079425;"
+                  "MOTIFS=GGCTATGGGGA\tGT:AL:ALLR:SD:FD:MC:MS:AP:AM\t1/2:3454,5316:3419-3456,.:2,0:3,7:314,483:"
+                  "0(4-3451),0(4-5313):0.960915,0.967463:.,.\n")
+        vcf_path = os.path.join(tempfile.mkdtemp(), "flanking_only.vcf")
+        with open(vcf_path, "wt") as f:
+            f.write(header + "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tsample1\n" + record)
+
+        # the same options as the convert_trgt_vcf_to_expansion_hunter_json command line used by the TRGT pipelines
+        results = process_trgt_vcf(vcf_path, use_trgt_locus_id=True, parse_genotype_from_AL_field=True,
+                                   dont_output_REF_ALT_fields=True)
+        variant = results["LocusResults"]["1-1075852-1079425-GGCTATGGGGA"]["Variants"]["1-1075852-1079425-GGCTATGGGGA"]
+        self.assertEqual(variant["Genotype"], "314/483")
+        self.assertEqual(variant["GenotypeConfidenceInterval"], "310-314/")
+
     def test_plain_vcf_whose_name_merely_ends_in_gz(self):
         """Regression test: the gzip auto-detect used vcf_path.endswith("gz"), so any name whose last
         two characters happened to be "gz" was opened as gzip. tempfile names end in 8 random

@@ -216,6 +216,11 @@ def process_trgt_vcf(vcf_path, sample_id=None, discard_hom_ref=True, use_trgt_lo
 
                     genotype_CI = []
                     for ci in genotype_dict["ALLR"].split(","):
+                        if ci == ".":
+                            # TRGT v6 reports no length range for an allele supported only by flanking reads. Its
+                            # AL length is still a genotype, so keep the allele and leave its confidence interval empty.
+                            genotype_CI.append("")
+                            continue
                         ci = ci.split("-")
                         ci = [str(int(ci_value)//len(repeat_unit)) for ci_value in ci]
                         genotype_CI.append("-".join(ci))
