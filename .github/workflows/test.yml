@@ -96,3 +96,12 @@ jobs:
 
       - name: Run tests
         run: python -m unittest discover -p "*tests.py"
+
+# Least-privilege token: this workflow only reads the repository.
+permissions:
+  contents: read
+
+# Cancel superseded runs for the same ref instead of queueing them.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
