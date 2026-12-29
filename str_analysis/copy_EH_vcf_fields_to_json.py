@@ -58,7 +58,7 @@ def main():
 	variant_counters = collections.Counter()
 	all_locus_results = expansion_hunter_output_json.get("LocusResults", [])
 	for locus_id, locus_results in all_locus_results.items():
-		for variant_id, variant_results in locus_results["Variants"].items():
+		for variant_id, variant_results in locus_results.get("Variants", {}).items():
 			variant_counters["total"] += 1
 			if variant_id not in vcf_row_lookup:
 				raise ValueError(f"Variant id {variant_id} not found in VCF")
