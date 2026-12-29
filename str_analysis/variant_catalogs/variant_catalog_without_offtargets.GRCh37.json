@@ -606,7 +606,7 @@
     },
     {
         "LocusId": "DAB1",
-        "LocusStructure": "(AAAAT)*",
+        "LocusStructure": "(RAAAT)*",
         "VariantType": "Repeat",
         "DiscoverOfftargetRegions": true,
         "ReferenceRegion": "chr1:57832715-57832790",
@@ -1195,7 +1195,7 @@
     },
     {
         "LocusId": "MARCHF6",
-        "LocusStructure": "(ATTTT)*",
+        "LocusStructure": "(ATTTY)*",
         "VariantType": "Repeat",
         "DiscoverOfftargetRegions": true,
         "ReferenceRegion": "chr5:10356458-10356523",
@@ -1520,7 +1520,7 @@
     },
     {
         "LocusId": "RAI1",
-        "LocusStructure": "(TTTTA)*",
+        "LocusStructure": "(TTTYA)*",
         "ReferenceRegion": "chr17:17711672-17711774",
         "RepeatUnit": "TTTTA",
         "VariantType": "Repeat",
@@ -1576,7 +1576,7 @@
     },
     {
         "LocusId": "RAPGEF2",
-        "LocusStructure": "(TTTTA)*",
+        "LocusStructure": "(TTTYA)*",
         "VariantType": "Repeat",
         "DiscoverOfftargetRegions": true,
         "ReferenceRegion": "chr4:160263678-160263768",
@@ -1628,16 +1628,13 @@
         ],
         "MainReferenceRegion": "chr4:39350044-39350099",
         "PathogenicMotifs": [
-            "AAGGC",
             "AAGGG",
             "ACAGG",
-            "AGAGG",
             "AGGGC"
         ],
         "BenignMotifs": [
             "AAAAG",
-            "AAAGGG",
-            "AAGAG"
+            "AAAGGG"
         ],
         "Inheritance": "AR"
     },
@@ -1716,7 +1713,7 @@
     },
     {
         "LocusId": "SAMD12",
-        "LocusStructure": "(AAAAT)*",
+        "LocusStructure": "(RAAAT)*",
         "VariantType": "Repeat",
         "DiscoverOfftargetRegions": true,
         "ReferenceRegion": "chr8:119379054-119379119",
@@ -1747,7 +1744,7 @@
     },
     {
         "LocusId": "SAMD12__8-119379051-119379157-AAAAT",
-        "LocusStructure": "(AAAAT)*",
+        "LocusStructure": "(RAAAT)*",
         "VariantType": "Repeat",
         "DiscoverOfftargetRegions": true,
         "ReferenceRegion": "chr8:119379051-119379157",
@@ -1810,7 +1807,7 @@
     },
     {
         "LocusId": "STARD7",
-        "LocusStructure": "(AAAAT)*",
+        "LocusStructure": "(RAAAT)*",
         "VariantType": "Repeat",
         "DiscoverOfftargetRegions": true,
         "ReferenceRegion": "chr2:96862804-96862859",
@@ -2004,7 +2001,7 @@
     },
     {
         "LocusId": "TNRC6A",
-        "LocusStructure": "(TTTTA)*",
+        "LocusStructure": "(TTTYA)*",
         "VariantType": "Repeat",
         "DiscoverOfftargetRegions": true,
         "ReferenceRegion": "chr16:24624760-24624850",
@@ -2081,7 +2078,7 @@
     },
     {
         "LocusId": "YEATS2",
-        "LocusStructure": "(TTTTA)*",
+        "LocusStructure": "(TTTYA)*",
         "VariantType": "Repeat",
         "DiscoverOfftargetRegions": true,
         "ReferenceRegion": "chr3:183429975-183430010",

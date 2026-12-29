@@ -106,11 +106,11 @@ class Tests(unittest.TestCase):
     def test_known_locus_ids_map_gene_named_repeats_to_coordinates(self):
         known_locus_ids = load_known_locus_ids(DEFAULT_KNOWN_LOCI_CATALOG)
 
-        self.assertEqual(known_locus_ids["TMEM185A_CGCCGT"], "X-149631723-149631735-CGCCGT")
-        self.assertEqual(known_locus_ids["TMEM185A"], "X-149631735-149631780-CGC")
-        self.assertEqual(known_locus_ids["HTT"], "4-3074876-3074933-CAG")
-        self.assertEqual(known_locus_ids["HTT_CCG"], "4-3074939-3074966-CCG")
-        self.assertEqual(known_locus_ids["EP400"], "12-132062548-132062611-CAG")
+        self.assertEqual(known_locus_ids["TMEM185A_CGCCGT"], ["X-149631723-149631735-CGCCGT"])
+        self.assertEqual(known_locus_ids["TMEM185A"], ["X-149631735-149631780-CGC"])
+        self.assertEqual(known_locus_ids["HTT"], ["4-3074876-3074933-CAG"])
+        self.assertEqual(known_locus_ids["HTT_CCG"], ["4-3074939-3074966-CCG"])
+        self.assertEqual(known_locus_ids["EP400"], ["12-132062548-132062611-CAG"])
 
     def test_gene_named_ids_in_a_trid_get_metadata_rows(self):
         # record 2 from the AoU (Danzi) VCF, whose TRID names the TMEM185A repeat by gene
@@ -130,6 +130,21 @@ class Tests(unittest.TestCase):
 
         # without the map, the gene-named repeat gets no row
         self.assertNotIn("CGCCGT", [motif for _, _, motif, _, _ in parse_vcf_line(line)])
+
+    def test_gene_named_repeats_with_ambiguity_codes_get_the_motif_of_the_vcf(self):
+        # The ExpansionHunter catalog has (TTTYA)* at RAPGEF2 and (AARRG)* at RFC1
+        known_locus_ids = load_known_locus_ids(DEFAULT_KNOWN_LOCI_CATALOG)
+        for trid, motifs, expected_rows in [
+            ("RAPGEF2", "TTTTA", [("4-159342526-159342616-TTTTA", "TTTTA")]),
+            ("RAPGEF2", "TTTCA,TTTTA", [("4-159342526-159342616-TTTTA", "TTTTA")]),
+            ("RAPGEF2", "TTTYA", [("4-159342526-159342616-TTTYA", "TTTYA")]),
+            ("RFC1", "AARRG", [("4-39348424-39348479-AARRG", "AARRG")]),
+            ("RFC1", "AAAAG,AAGGG", [("4-39348424-39348479-AAAAG", "AAAAG")]),
+            ("RAPGEF2", "CAG", []),
+        ]:
+            with self.subTest(trid=trid, motifs=motifs):
+                rows = parse_vcf_line(make_vcf_line("chr4", 1000, trid, motifs, ["0/1"]), known_locus_ids)
+                self.assertEqual([(locus_id, motif) for _, locus_id, motif, _, _ in rows], expected_rows)
 
     def test_every_contig_in_the_index_is_extracted(self):
         # contig names without the "chr" prefix, plus an alt contig

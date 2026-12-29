@@ -59,19 +59,21 @@ DEFAULT_KNOWN_LOCI_CATALOG = Path(__file__).parent / "variant_catalogs" / "varia
 
 
 def load_known_locus_ids(catalog_path):
-    """Returns a dict mapping each repeat id in a known disease loci catalog to its chrom-start-end-motif LocusId.
+    """Returns a dict mapping each repeat id in a known disease loci catalog to its chrom-start-end-motif LocusIds.
 
     Catalogs like variant_catalog_without_offtargets.GRCh38.json name a single-repeat locus by its
     LocusId (e.g. ``EP400``) and each repeat of a multi-repeat locus by its VariantId (e.g.
     ``TMEM185A_CGCCGT`` and ``TMEM185A``). A TRGT catalog built from one carries those names into
     INFO/TRID. Each is mapped to the LocusId built from that repeat's own ReferenceRegion and the
     motif its LocusStructure gives it, so ``TMEM185A_CGCCGT`` becomes ``X-149631723-149631735-CGCCGT``.
+    A single-repeat locus whose LocusStructure uses ambiguity codes, such as RAPGEF2's ``(TTTYA)*``, also
+    gets the LocusId built from its RepeatUnit (``TTTTA``), since TRGT catalogs can use that motif instead.
 
     Args:
         catalog_path (str): path of an ExpansionHunter-style variant catalog JSON (optionally gzipped).
 
     Returns:
-        dict: repeat id -> chrom-start-end-motif LocusId, with no "chr" prefix.
+        dict: repeat id -> list of one or two chrom-start-end-motif LocusIds, with no "chr" prefix.
 
     Raises:
         ValueError: if a record's VariantIds, ReferenceRegions and LocusStructure motifs don't line up.
@@ -94,7 +96,12 @@ def load_known_locus_ids(catalog_path):
                              f"{len(reference_regions)} ReferenceRegions and {len(motifs)} LocusStructure motifs")
         for repeat_id, reference_region, motif in zip(repeat_ids, reference_regions, motifs):
             chrom, start_0based, end_1based = re.fullmatch(r"(.+):(\d+)-(\d+)", reference_region).groups()
-            known_locus_ids[repeat_id] = f"{_strip_chr(chrom)}-{start_0based}-{end_1based}-{motif}"
+            possible_motifs = [motif]
+            if len(motifs) == 1 and record.get("RepeatUnit", motif) != motif:
+                possible_motifs.append(record["RepeatUnit"])
+            known_locus_ids[repeat_id] = [
+                f"{_strip_chr(chrom)}-{start_0based}-{end_1based}-{possible_motif}"
+                for possible_motif in possible_motifs]
 
     return known_locus_ids
 
@@ -182,7 +189,8 @@ def parse_vcf_line(line, known_locus_ids=None):
     covers whose suffix matches ``-{motif}``. Those LocusIds come from ``INFO/TRID``,
     or from ``INFO/STRUC`` when the TRID names the cluster itself; see
     ``parse_constituent_locus_ids``. A gene-named id found in ``known_locus_ids`` is replaced with
-    its chrom-start-end-motif LocusId first, and a LocusId that no motif matches gets a warning,
+    its chrom-start-end-motif LocusId first (if it has two, the first one whose motif is in
+    ``INFO/MOTIFS``), and a LocusId that no motif matches gets a warning,
     since it gets no row. Standalone TRs emit one
     row (the TRID is a single LocusId); compound TRGT rows can emit multiple
     rows per motif when several of the listed LocusIds share that motif.
@@ -197,8 +205,8 @@ def parse_vcf_line(line, known_locus_ids=None):
 
     Args:
         line (str): a VCF record line.
-        known_locus_ids (dict): gene-named repeat id -> chrom-start-end-motif LocusId, as returned by
-            ``load_known_locus_ids``, or None to use the ids as they are.
+        known_locus_ids (dict): gene-named repeat id -> list of chrom-start-end-motif LocusIds, as
+            returned by ``load_known_locus_ids``, or None to use the ids as they are.
 
     Returns:
         list or tuple: the rows, or an empty tuple when the record gets none.
@@ -244,10 +252,15 @@ def parse_vcf_line(line, known_locus_ids=None):
     vc = parse_struc_vc_span(struc, trid, chrom, vcf_start_0based, vcf_end_1based)
 
     known_locus_ids = known_locus_ids or {}
-    locus_ids = [known_locus_ids.get(locus_id, locus_id) for locus_id in parse_constituent_locus_ids(trid, struc)]
+    unique_motifs = dict.fromkeys(motifs.split(","))
+    locus_ids = []
+    for repeat_id in parse_constituent_locus_ids(trid, struc):
+        possible_locus_ids = known_locus_ids.get(repeat_id, [repeat_id])
+        locus_ids.append(next((locus_id for locus_id in possible_locus_ids
+                               if locus_id.split("-")[-1] in unique_motifs), possible_locus_ids[0]))
 
     rows = []
-    for motif in dict.fromkeys(motifs.split(",")):
+    for motif in unique_motifs:
         suffix = f"-{motif}"
         for locus_id in locus_ids:
             if locus_id.endswith(suffix):

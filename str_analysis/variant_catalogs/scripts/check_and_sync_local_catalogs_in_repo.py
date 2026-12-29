@@ -1,5 +1,5 @@
 """This script checks internal consistency and fields for the STR catalogs in this repo.
-Since many fields are duplicated between the GRCh37 & GRCh38 versions of the catalogs, this script
+Since many fields are duplicated between the GRCh37, GRCh38 & CHM13 versions of the catalogs, this script
 syncs the duplicated data between them and reports any inconsistencies.
 """
 
@@ -15,6 +15,7 @@ json_paths = (
     "../variant_catalog_without_offtargets.GRCh38.json",
     "../variant_catalog_with_offtargets.GRCh37.json",
     "../variant_catalog_with_offtargets.GRCh38.json",
+    "../variant_catalog_without_offtargets.CHM13.json",
 )
 
 json_path_pairs = [
@@ -105,6 +106,7 @@ for json_path, catalog in data.items():
     if changes_made:
         with open(json_path, "wt") as f:
             json.dump(catalog, f, indent=4)
+            f.write("\n")
         print(f"Wrote {len(catalog)} records to {json_path}")
 
 #%%

@@ -999,7 +999,7 @@
     },
     {
         "LocusId": "DAB1",
-        "LocusStructure": "(AAAAT)*",
+        "LocusStructure": "(RAAAT)*",
         "VariantType": "RareRepeat",
         "TRExplorerV1": "1-57367043-57367118-AAAAT",
         "TRExplorerV2": "1-57367043-57367118-AAAAT",
@@ -2033,7 +2033,7 @@
     },
     {
         "LocusId": "MARCHF6",
-        "LocusStructure": "(ATTTT)*",
+        "LocusStructure": "(ATTTY)*",
         "VariantType": "RareRepeat",
         "TRExplorerV1": "5-10356346-10356411-ATTTT",
         "TRExplorerV2": "5-10356346-10356411-ATTTT",
@@ -2539,7 +2539,7 @@
     },
     {
         "LocusId": "RAI1",
-        "LocusStructure": "(TTTTA)*",
+        "LocusStructure": "(TTTYA)*",
         "ReferenceRegion": "chr17:17808358-17808460",
         "RepeatUnit": "TTTTA",
         "VariantType": "RareRepeat",
@@ -2635,7 +2635,7 @@
     },
     {
         "LocusId": "RAPGEF2",
-        "LocusStructure": "(TTTTA)*",
+        "LocusStructure": "(TTTYA)*",
         "VariantType": "RareRepeat",
         "TRExplorerV1": "4-159342526-159342616-TTTTA",
         "TRExplorerV2": "4-159342526-159342616-TTTTA",
@@ -2724,16 +2724,13 @@
         ],
         "MainReferenceRegion": "chr4:39348424-39348479",
         "PathogenicMotifs": [
-            "AAGGC",
             "AAGGG",
             "ACAGG",
-            "AGAGG",
             "AGGGC"
         ],
         "BenignMotifs": [
             "AAAAG",
-            "AAAGGG",
-            "AAGAG"
+            "AAAGGG"
         ],
         "Inheritance": "AR"
     },
@@ -2891,7 +2888,7 @@
     },
     {
         "LocusId": "SAMD12",
-        "LocusStructure": "(AAAAT)*",
+        "LocusStructure": "(RAAAT)*",
         "VariantType": "RareRepeat",
         "TRExplorerV1": "8-118366812-118366918-AAAAT",
         "TRExplorerV2": "8-118366812-118366918-AAAAT",
@@ -2941,7 +2938,7 @@
     },
     {
         "LocusId": "SAMD12__8-118366812-118366918-AAAAT",
-        "LocusStructure": "(AAAAT)*",
+        "LocusStructure": "(RAAAT)*",
         "VariantType": "RareRepeat",
         "TRExplorerV1": "8-118366812-118366918-AAAAT",
         "TRExplorerV2": "8-118366812-118366918-AAAAT",
@@ -3056,7 +3053,7 @@
     },
     {
         "LocusId": "STARD7",
-        "LocusStructure": "(AAAAT)*",
+        "LocusStructure": "(RAAAT)*",
         "VariantType": "RareRepeat",
         "TRExplorerV1": "2-96197066-96197121-AAAAT",
         "TRExplorerV2": "2-96197066-96197121-AAAAT",
@@ -3414,7 +3411,7 @@
     },
     {
         "LocusId": "TNRC6A",
-        "LocusStructure": "(TTTTA)*",
+        "LocusStructure": "(TTTYA)*",
         "VariantType": "RareRepeat",
         "TRExplorerV1": "16-24613439-24613529-TTTTA",
         "TRExplorerV2": "16-24613439-24613529-TTTTA",
@@ -3527,7 +3524,7 @@
     },
     {
         "LocusId": "YEATS2",
-        "LocusStructure": "(TTTTA)*",
+        "LocusStructure": "(TTTYA)*",
         "VariantType": "RareRepeat",
         "TRExplorerV1": "3-183712187-183712222-TTTTA",
         "TRExplorerV2": "3-183712187-183712222-TTTTA",

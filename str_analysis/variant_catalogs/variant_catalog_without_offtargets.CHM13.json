@@ -1,0 +1,2234 @@
+[
+    {
+        "LocusId": "ABCD3",
+        "ReferenceRegion": "chr1:94266544-94266565",
+        "LocusStructure": "(GCC)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "RepeatUnit": "GCC",
+        "Gene": "ABCD3",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000117528",
+        "DiscoveryMethod": "WGS",
+        "DiscoveryYear": 2023,
+        "Diseases": [
+            {
+                "Symbol": "OPDM",
+                "Name": "Oculopharyngodistal myopathy",
+                "Inheritance": "AD",
+                "NormalMax": 44,
+                "PathogenicMin": 118
+            }
+        ],
+        "MainReferenceRegion": "chr1:94266544-94266565",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "AFF2",
+        "LocusStructure": "(GCC)*",
+        "ReferenceRegion": "chrX:146765217-146765280",
+        "RepeatUnit": "GCC",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "AFF2",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000155966",
+        "DiscoveryMethod": "K, L",
+        "DiscoveryYear": 1993,
+        "Diseases": [
+            {
+                "Symbol": "FRAXE",
+                "Name": "FRAXE mental retardation",
+                "Inheritance": "XR",
+                "OMIM": "309548",
+                "NormalMax": 39,
+                "PathogenicMin": 200
+            }
+        ],
+        "MainReferenceRegion": "chrX:146765217-146765280",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "AFF3",
+        "LocusStructure": "(GCC)*",
+        "ReferenceRegion": "chr2:100563685-100563736",
+        "RepeatUnit": "GCC",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "AFF3",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000144218",
+        "Diseases": [
+            {
+                "Symbol": "FRA2A",
+                "Name": "Intellectual disability associated with fragile site FRA2A",
+                "Inheritance": "AD",
+                "NormalMax": 20,
+                "PathogenicMin": 300
+            }
+        ],
+        "MainReferenceRegion": "chr2:100563685-100563736"
+    },
+    {
+        "LocusId": "AR",
+        "LocusStructure": "(GCA)*",
+        "ReferenceRegion": "chrX:65975147-65975216",
+        "RepeatUnit": "GCA",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "AR",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000169083",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 1991,
+        "Diseases": [
+            {
+                "Symbol": "SBMA",
+                "Name": "Spinal and bulbar muscular atrophy",
+                "Inheritance": "XR",
+                "OMIM": "313200",
+                "NormalMax": 34,
+                "PathogenicMin": 38
+            }
+        ],
+        "MainReferenceRegion": "chrX:65975147-65975216",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "ARX_1",
+        "LocusStructure": "(NGC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chrX:24597886-24597934",
+        "RepeatUnit": "NGC",
+        "Gene": "ARX",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000004848",
+        "Diseases": [
+            {
+                "Symbol": "DEE1",
+                "Name": "Developmental and epileptic encephalopathy 1",
+                "Inheritance": "XR",
+                "OMIM": "308350",
+                "NormalMax": 16,
+                "PathogenicMin": 23
+            },
+            {
+                "Symbol": "MRXARX",
+                "Name": "X-linked mental retardation with or without seizures",
+                "Inheritance": "XR",
+                "OMIM": "300419",
+                "NormalMax": 16,
+                "PathogenicMin": 17
+            }
+        ],
+        "MainReferenceRegion": "chrX:24597886-24597934",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "ARX_2",
+        "LocusStructure": "(NGC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chrX:24597766-24597802",
+        "RepeatUnit": "NGC",
+        "Gene": "ARX",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000004848",
+        "Diseases": [
+            {
+                "Symbol": "DEE1",
+                "Name": "Developmental and epileptic encephalopathy-1",
+                "Inheritance": "XR",
+                "OMIM": "308350",
+                "NormalMax": 12,
+                "PathogenicMin": 20
+            },
+            {
+                "Symbol": "PRTS",
+                "Name": "Partington syndrome",
+                "Inheritance": "XR",
+                "OMIM": "309510",
+                "NormalMax": 12,
+                "PathogenicMin": 20
+            },
+            {
+                "Symbol": "MRXARX",
+                "Name": "X-linked mental retardation with or without seizures",
+                "Inheritance": "XR",
+                "OMIM": "300419",
+                "NormalMax": 12,
+                "PathogenicMin": 23
+            }
+        ],
+        "MainReferenceRegion": "chrX:24597766-24597802",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "ATN1",
+        "LocusStructure": "(CAG)*",
+        "ReferenceRegion": "chr12:6947903-6947939",
+        "RepeatUnit": "CAG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "ATN1",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000111676",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 1994,
+        "Diseases": [
+            {
+                "Symbol": "DRPLA",
+                "Name": "Dentatorubral-pallidoluysian atrophy",
+                "Inheritance": "AD",
+                "OMIM": "125370",
+                "NormalMax": 35,
+                "PathogenicMin": 48
+            }
+        ],
+        "MainReferenceRegion": "chr12:6947903-6947939",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ATXN1",
+        "LocusStructure": "(TGC)*",
+        "ReferenceRegion": "chr6:16200188-16200281",
+        "RepeatUnit": "TGC",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "ATXN1",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000124788",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 1993,
+        "Diseases": [
+            {
+                "Symbol": "SCA1",
+                "Name": "Spinocerebellar ataxia 1",
+                "Inheritance": "AD",
+                "OMIM": "164400",
+                "NormalMax": 35,
+                "PathogenicMin": 39,
+                "IntermediateRange": "36-38"
+            }
+        ],
+        "MainReferenceRegion": "chr6:16200188-16200281",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ATXN10",
+        "LocusStructure": "(ATTCT)*",
+        "ReferenceRegion": "chr22:46280059-46280134",
+        "RepeatUnit": "ATTCT",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "ATXN10",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000130638",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2000,
+        "Diseases": [
+            {
+                "Symbol": "SCA10",
+                "Name": "Spinocerebellar ataxia 10",
+                "Inheritance": "AD",
+                "OMIM": "603516",
+                "NormalMax": 32,
+                "PathogenicMin": 800,
+                "IntermediateRange": "30-799"
+            }
+        ],
+        "MainReferenceRegion": "chr22:46280059-46280134",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ATXN2",
+        "LocusStructure": "(GCT)*",
+        "ReferenceRegion": "chr12:111575873-111575939",
+        "RepeatUnit": "GCT",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "ATXN2",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000204842",
+        "DiscoveryMethod": "L, cl",
+        "DiscoveryYear": 1996,
+        "Diseases": [
+            {
+                "Symbol": "SCA2",
+                "Name": "Spinocerebellar ataxia 2",
+                "Inheritance": "AD",
+                "OMIM": "183090",
+                "NormalMax": 28,
+                "PathogenicMin": 35,
+                "IntermediateRange": "29-34"
+            }
+        ],
+        "MainReferenceRegion": "chr12:111575873-111575939",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ATXN3",
+        "LocusStructure": "(CTG)*",
+        "ReferenceRegion": "chr14:86300519-86300591",
+        "RepeatUnit": "CTG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "ATXN3",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000066427",
+        "DiscoveryMethod": "L, cl",
+        "DiscoveryYear": 1994,
+        "Diseases": [
+            {
+                "Symbol": "SCA3",
+                "Name": "Spinocerebellar ataxia 3",
+                "Inheritance": "AD",
+                "OMIM": "109150",
+                "NormalMax": 44,
+                "PathogenicMin": 60,
+                "IntermediateRange": "45-55"
+            }
+        ],
+        "MainReferenceRegion": "chr14:86300519-86300591",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ATXN7",
+        "LocusStructure": "(GCA)*(GCC)+",
+        "ReferenceRegion": [
+            "chr3:63956302-63956332",
+            "chr3:63956332-63956344"
+        ],
+        "RepeatUnit": "GCA",
+        "VariantId": [
+            "ATXN7",
+            "ATXN7_GCC"
+        ],
+        "VariantType": [
+            "Repeat",
+            "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
+        ],
+        "Gene": "ATXN7",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000163635",
+        "DiscoveryMethod": "L, cl",
+        "DiscoveryYear": 1996,
+        "Diseases": [
+            {
+                "Symbol": "SCA7",
+                "Name": "Spinocerebellar ataxia 7",
+                "Inheritance": "AD",
+                "OMIM": "164500",
+                "NormalMax": 27,
+                "PathogenicMin": 37,
+                "IntermediateRange": "34-36"
+            }
+        ],
+        "MainReferenceRegion": "chr3:63956302-63956332",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ATXN8OS",
+        "LocusStructure": "(CTA)*(CTG)*",
+        "ReferenceRegion": [
+            "chr13:69361216-69361243",
+            "chr13:69361243-69361270"
+        ],
+        "RepeatUnit": "CTG",
+        "VariantId": [
+            "ATXN8OS_CTA",
+            "ATXN8OS"
+        ],
+        "VariantType": [
+            "Repeat",
+            "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
+        ],
+        "Gene": "ATXN8",
+        "GeneRegion": "3'-UTR",
+        "GeneId": "ENSG00000230223",
+        "DiscoveryMethod": "L, cl",
+        "DiscoveryYear": 1999,
+        "Diseases": [
+            {
+                "Symbol": "SCA8",
+                "Name": "Spinocerebellar ataxia 8",
+                "Inheritance": "AD",
+                "OMIM": "608768",
+                "NormalMax": 50,
+                "PathogenicMin": 71,
+                "IntermediateRange": "38-79"
+            }
+        ],
+        "MainReferenceRegion": "chr13:69361243-69361270",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "BCLAF3",
+        "LocusStructure": "(CCG)*",
+        "ReferenceRegion": "chrX:19573823-19573871",
+        "RepeatUnit": "CCG",
+        "VariantType": "Repeat",
+        "Gene": "BCLAF3",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000173681",
+        "Diseases": [],
+        "MainReferenceRegion": "chrX:19573823-19573871"
+    },
+    {
+        "LocusId": "BEAN1",
+        "LocusStructure": "(TAAAA)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr16:72284668-72284748",
+        "RepeatUnit": "TAAAA",
+        "Gene": "BEAN1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000166546",
+        "DiscoveryMethod": "L",
+        "DiscoveryYear": 2009,
+        "Diseases": [
+            {
+                "Symbol": "SCA31",
+                "Name": "Spinocerebellar ataxia 31",
+                "Inheritance": "AD",
+                "OMIM": "117210",
+                "PathogenicMin": 110
+            }
+        ],
+        "MainReferenceRegion": "chr16:72284668-72284748",
+        "PathogenicMotifs": [
+            "TAGAA",
+            "TGGAA"
+        ],
+        "BenignMotifs": [
+            "TAAAA"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "C9ORF72",
+        "LocusStructure": "(GGCCCC)*",
+        "ReferenceRegion": "chr9:27584107-27584155",
+        "RepeatUnit": "GGCCCC",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "C9orf72",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000147894",
+        "DiscoveryMethod": "L, WGS",
+        "DiscoveryYear": 2011,
+        "Diseases": [
+            {
+                "Symbol": "FTDALS1",
+                "Name": "Amyotrophic lateral sclerosis and/or frontotemporal dementia",
+                "Inheritance": "AD",
+                "OMIM": "105550",
+                "NormalMax": 23,
+                "PathogenicMin": 31
+            }
+        ],
+        "MainReferenceRegion": "chr9:27584107-27584155",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "C11ORF80",
+        "LocusStructure": "(GGC)*",
+        "ReferenceRegion": "chr11:66741068-66741092",
+        "RepeatUnit": "GGC",
+        "VariantType": "Repeat",
+        "Gene": "C11orf80",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000173715",
+        "Diseases": [],
+        "MainReferenceRegion": "chr11:66741068-66741092"
+    },
+    {
+        "LocusId": "CACNA1A",
+        "LocusStructure": "(CTG)*",
+        "ReferenceRegion": "chr19:13333136-13333175",
+        "RepeatUnit": "CTG",
+        "VariantType": "Repeat",
+        "Gene": "CACNA1A",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000141837",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 1997,
+        "Diseases": [
+            {
+                "Symbol": "SCA6",
+                "Name": "Spinocerebellar ataxia 6",
+                "Inheritance": "AD",
+                "OMIM": "183086",
+                "NormalMax": 18,
+                "PathogenicMin": 21,
+                "IntermediateRange": "19-20"
+            }
+        ],
+        "MainReferenceRegion": "chr19:13333136-13333175",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "CBL",
+        "LocusStructure": "(CGG)*",
+        "ReferenceRegion": "chr11:119226662-119226695",
+        "RepeatUnit": "CGG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "CBL",
+        "GeneRegion": "promoter",
+        "GeneId": "ENSG00000110395",
+        "Diseases": [
+            {
+                "Symbol": "JBS",
+                "Name": "Jacobsen syndrome (FRAX11B fragile site)",
+                "Inheritance": "AD",
+                "NormalMax": 79,
+                "PathogenicMin": 101,
+                "IntermediateRange": "80-100"
+            }
+        ],
+        "MainReferenceRegion": "chr11:119226662-119226695"
+    },
+    {
+        "LocusId": "CNBP",
+        "LocusStructure": "(CAGG)*(CAGA)*(CA)*",
+        "ReferenceRegion": [
+            "chr3:131917482-131917554",
+            "chr3:131917554-131917582",
+            "chr3:131917582-131917624"
+        ],
+        "RepeatUnit": "CAGG",
+        "VariantId": [
+            "CNBP",
+            "CNBP_CAGA",
+            "CNBP_CA"
+        ],
+        "VariantType": [
+            "Repeat",
+            "Repeat",
+            "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false,
+            false
+        ],
+        "Gene": "CNBP",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000169714",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2001,
+        "Diseases": [
+            {
+                "Symbol": "DM2",
+                "Name": "Myotonic dystrophy 2",
+                "Inheritance": "AD",
+                "OMIM": "602668",
+                "NormalMax": 26,
+                "PathogenicMin": 75
+            }
+        ],
+        "MainReferenceRegion": "chr3:131917482-131917554",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "COMP",
+        "LocusStructure": "(GTC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr19:18921630-18921645",
+        "RepeatUnit": "GTC",
+        "Gene": "COMP",
+        "GeneRegion": "coding: poly-aspartic-acid",
+        "GeneId": "ENSG00000105664",
+        "Diseases": [
+            {
+                "Symbol": "EDM1",
+                "Name": "Multiple epiphyseal dysplasia",
+                "Inheritance": "AD",
+                "OMIM": "132400",
+                "PathogenicMin": 6
+            },
+            {
+                "Symbol": "PSACH",
+                "Name": "Pseudoachondroplasia",
+                "Inheritance": "AD",
+                "OMIM": "177170",
+                "Note": "5 repeats are normal. Contractions to 4 repeats are also pathogenic.",
+                "PathogenicMin": 7
+            }
+        ],
+        "MainReferenceRegion": "chr19:18921630-18921645",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "CSTB",
+        "LocusStructure": "(CGCGGGGCGGGG)*",
+        "ReferenceRegion": "chr21:42132055-42132091",
+        "RepeatUnit": "CGCGGGGCGGGG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "CSTB",
+        "GeneRegion": "promoter",
+        "GeneId": "ENSG00000160213",
+        "DiscoveryMethod": "L, cl, exp",
+        "DiscoveryYear": 1997,
+        "Diseases": [
+            {
+                "Symbol": "EPM1",
+                "Name": "Progressive myoclonic epilepsy type 1",
+                "Inheritance": "AR",
+                "OMIM": "254800",
+                "NormalMax": 3,
+                "PathogenicMin": 30
+            }
+        ],
+        "MainReferenceRegion": "chr21:42132055-42132091",
+        "Inheritance": "AR"
+    },
+    {
+        "LocusId": "CSNK1E",
+        "LocusStructure": "(GCC)*",
+        "ReferenceRegion": "chr22:38781587-38781611",
+        "RepeatUnit": "GCC",
+        "VariantType": "Repeat",
+        "Gene": "CSNK1E",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000213923",
+        "Diseases": [],
+        "MainReferenceRegion": "chr22:38781587-38781611"
+    },
+    {
+        "LocusId": "DAB1",
+        "LocusStructure": "(RAAAT)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr1:57245935-57245970",
+        "RepeatUnit": "AAAAT",
+        "Gene": "DAB1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000173406",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2017,
+        "Diseases": [
+            {
+                "Symbol": "SCA37",
+                "Name": "Spinocerebellar ataxia 37",
+                "Inheritance": "AD",
+                "OMIM": "615945",
+                "PathogenicMin": 31,
+                "NormalMax": 30
+            }
+        ],
+        "MainReferenceRegion": "chr1:57245935-57245970",
+        "PathogenicMotifs": [
+            "GAAAT"
+        ],
+        "BenignMotifs": [
+            "AAAAT"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "DIP2B",
+        "LocusStructure": "(GGC)*",
+        "ReferenceRegion": "chr12:50468095-50468116",
+        "RepeatUnit": "GGC",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "DIP2B",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000066084",
+        "Diseases": [
+            {
+                "Symbol": "MRFRA12A",
+                "Name": "Mental retardation, FRA12A type",
+                "Inheritance": "AD",
+                "OMIM": "136630",
+                "NormalMax": 23,
+                "PathogenicMin": 273
+            }
+        ],
+        "MainReferenceRegion": "chr12:50468095-50468116",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "DMD",
+        "LocusStructure": "(TTC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chrX:30882677-30882743",
+        "RepeatUnit": "TTC",
+        "Gene": "DMD",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000198947",
+        "Diseases": [],
+        "MainReferenceRegion": "chrX:30882677-30882743"
+    },
+    {
+        "LocusId": "DMPK",
+        "LocusStructure": "(CAG)*",
+        "ReferenceRegion": "chr19:48597739-48597754",
+        "RepeatUnit": "CAG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "DMPK",
+        "GeneRegion": "3'-UTR",
+        "GeneId": "ENSG00000104936",
+        "DiscoveryMethod": "L, cl",
+        "DiscoveryYear": 1992,
+        "Diseases": [
+            {
+                "Symbol": "DM1",
+                "Name": "Myotonic dystrophy 1",
+                "Inheritance": "AD",
+                "OMIM": "160900",
+                "NormalMax": 34,
+                "PathogenicMin": 50,
+                "IntermediateRange": "35-49"
+            }
+        ],
+        "MainReferenceRegion": "chr19:48597739-48597754",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "EIF4A3",
+        "LocusStructure": "(CCTCGCTGTGCCGCTGCCGA)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr17:81047454-81047534",
+        "RepeatUnit": "CCTCGCTGTGCCGCTGCCGA",
+        "Gene": "EIF4A3",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000141543",
+        "Diseases": [
+            {
+                "Symbol": "RCPS",
+                "Name": "Richieri-Costa-Pereira syndrome",
+                "Inheritance": "AR",
+                "OMIM": "268305",
+                "NormalMax": 12,
+                "PathogenicMin": 14
+            }
+        ],
+        "MainReferenceRegion": "chr17:81047454-81047534",
+        "Inheritance": "AR",
+        "PathogenicMotifs": [
+            "CCTCGCTGCGCCGCTGCCGA"
+        ],
+        "BenignMotifs": [
+            "CCTCGCTGTGCCGCTGCCGA"
+        ]
+    },
+    {
+        "LocusId": "EP400",
+        "LocusStructure": "(CAG)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr12:132111385-132111451",
+        "RepeatUnit": "CAG",
+        "Gene": "EP400",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000183495",
+        "Diseases": [
+            {
+                "Symbol": "EP400",
+                "Name": "Cerebellar Ataxia",
+                "Inheritance": "AD",
+                "Note": "The pathogenic cutoff applies to the longest pure repeat sequence.",
+                "PathogenicMin": 37
+            }
+        ],
+        "MainReferenceRegion": "chr12:132111385-132111451",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "EP400__12-132111361-132111451-CAG",
+        "LocusStructure": "(CAG)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr12:132111361-132111451",
+        "RepeatUnit": "CAG",
+        "Gene": "EP400",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000183495",
+        "Diseases": [
+            {
+                "Symbol": "EP400",
+                "Name": "Cerebellar Ataxia",
+                "Inheritance": "AD",
+                "Note": "The pathogenic cutoff applies to the longest pure repeat sequence.",
+                "PathogenicMin": 37
+            }
+        ],
+        "MainReferenceRegion": "chr12:132111361-132111451",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "FAM193B",
+        "LocusStructure": "(CGC)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr5:178096753-178096792",
+        "RepeatUnit": "CGC",
+        "Gene": "FAM193B",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000146067",
+        "Diseases": [
+            {
+                "Symbol": "OPDM",
+                "Name": " Oculopharyngodistal myopathy",
+                "Inheritance": "AD",
+                "PathogenicMin": 190
+            }
+        ],
+        "MainReferenceRegion": "chr5:178096753-178096792",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "FGF14",
+        "LocusStructure": "(AAG)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr13:101377550-101377790",
+        "RepeatUnit": "AAG",
+        "Gene": "FGF14",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000102466",
+        "Diseases": [
+            {
+                "Symbol": "SCA27B",
+                "Name": "Spinocerebellar ataxia 27B",
+                "Inheritance": "AD",
+                "OMIM": "620174",
+                "PathogenicMin": 320,
+                "IntermediateRange": "180-319",
+                "NormalMax": 179
+            }
+        ],
+        "MainReferenceRegion": "chr13:101377550-101377790",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "FMR1",
+        "LocusStructure": "(CGG)*",
+        "ReferenceRegion": "chrX:146176678-146176768",
+        "RepeatUnit": "CGG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "FMR1",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000102081",
+        "DiscoveryMethod": "K, FS, L, Me, cl",
+        "DiscoveryYear": 1991,
+        "Diseases": [
+            {
+                "Symbol": "FXTAS",
+                "Name": "Fragile X tremor/ataxia syndrome",
+                "Inheritance": "XD",
+                "OMIM": "300623",
+                "NormalMax": 44,
+                "PathogenicMin": 55,
+                "IntermediateRange": "41-54"
+            },
+            {
+                "Symbol": "FXS",
+                "Name": "Fragile X syndrome",
+                "Inheritance": "XD",
+                "OMIM": "300624",
+                "NormalMax": 44,
+                "PathogenicMin": 201,
+                "IntermediateRange": "41-54"
+            }
+        ],
+        "MainReferenceRegion": "chrX:146176678-146176768",
+        "Inheritance": "XD"
+    },
+    {
+        "LocusId": "FOXL2",
+        "LocusStructure": "(NGC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr3:141687012-141687054",
+        "RepeatUnit": "NGC",
+        "Gene": "FOXL2",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000183770",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 2001,
+        "Diseases": [
+            {
+                "Symbol": "BPES",
+                "Name": "Blepharophimosis, ptosis, and epicanthus inversus syndrome",
+                "Inheritance": "AD",
+                "OMIM": "110100",
+                "NormalMax": 14,
+                "PathogenicMin": 15
+            }
+        ],
+        "MainReferenceRegion": "chr3:141687012-141687054",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "FRA10AC1",
+        "LocusStructure": "(CCA)*(CCG)*",
+        "ReferenceRegion": [
+            "chr10:94582446-94582452",
+            "chr10:94582452-94582473"
+        ],
+        "RepeatUnit": "CCG",
+        "VariantType": [
+            "Repeat",
+            "Repeat"
+        ],
+        "Gene": "FRA10AC1",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000148690",
+        "Diseases": [],
+        "MainReferenceRegion": "chr10:94582452-94582473",
+        "VariantId": [
+            "FRA10AC1_CCA",
+            "FRA10AC1"
+        ]
+    },
+    {
+        "LocusId": "FXN",
+        "LocusStructure": "(A)*(GAA)*",
+        "ReferenceRegion": [
+            "chr9:81210807-81210834",
+            "chr9:81210834-81210861"
+        ],
+        "RepeatUnit": "GAA",
+        "VariantId": [
+            "FXN_A",
+            "FXN"
+        ],
+        "VariantType": [
+            "Repeat",
+            "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
+        ],
+        "Gene": "FXN",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000165060",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 1996,
+        "Diseases": [
+            {
+                "Symbol": "FRDA",
+                "Name": "Friedreich ataxia",
+                "Inheritance": "AR",
+                "OMIM": "229300",
+                "NormalMax": 33,
+                "PathogenicMin": 56
+            }
+        ],
+        "MainReferenceRegion": "chr9:81210834-81210861",
+        "Inheritance": "AR"
+    },
+    {
+        "LocusId": "GIPC1",
+        "LocusStructure": "(CCG)*",
+        "ReferenceRegion": "chr19:14622655-14622691",
+        "RepeatUnit": "CCG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "GIPC1",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000123159",
+        "DiscoveryMethod": "L, WGS, LRS",
+        "DiscoveryYear": 2020,
+        "Diseases": [
+            {
+                "Symbol": "OPDM2",
+                "Name": "Oculopharyngodistal myopathy 2",
+                "Inheritance": "AD",
+                "OMIM": "618940",
+                "NormalMax": 32,
+                "PathogenicMin": 73
+            }
+        ],
+        "MainReferenceRegion": "chr19:14622655-14622691",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "GLS",
+        "LocusStructure": "(GCA)*",
+        "ReferenceRegion": "chr2:191369982-191370024",
+        "RepeatUnit": "GCA",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "GLS",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000115419",
+        "DiscoveryMethod": "CGA",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "GD",
+                "Name": "Glutaminase deficiency with impaired intellectual development and progressive ataxia",
+                "Inheritance": "AR",
+                "OMIM": "618412",
+                "NormalMax": 38,
+                "PathogenicMin": 680
+            }
+        ],
+        "MainReferenceRegion": "chr2:191369982-191370024",
+        "Inheritance": "AR"
+    },
+    {
+        "LocusId": "HOXA13_1",
+        "LocusStructure": "(NGC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr7:27335912-27335954",
+        "RepeatUnit": "NGC",
+        "Gene": "HOXA13",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000106031",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 2000,
+        "Diseases": [
+            {
+                "Symbol": "HFG",
+                "Name": "Hand-foot-genital syndrome",
+                "Inheritance": "AD",
+                "OMIM": "140000",
+                "NormalMax": 14,
+                "PathogenicMin": 22
+            }
+        ],
+        "MainReferenceRegion": "chr7:27335912-27335954",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "HOXA13_2",
+        "LocusStructure": "(NGC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr7:27335813-27335849",
+        "RepeatUnit": "NGC",
+        "Gene": "HOXA13",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000106031",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 2000,
+        "Diseases": [
+            {
+                "Symbol": "HFG",
+                "Name": "Hand-foot-genital syndrome",
+                "Inheritance": "AD",
+                "OMIM": "140000",
+                "NormalMax": 12,
+                "PathogenicMin": 18
+            }
+        ],
+        "MainReferenceRegion": "chr7:27335813-27335849",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "HOXA13_3",
+        "LocusStructure": "(NGC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr7:27335684-27335720",
+        "RepeatUnit": "NGC",
+        "Gene": "HOXA13",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000106031",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 2000,
+        "Diseases": [
+            {
+                "Symbol": "HFG",
+                "Name": "Hand-foot-genital syndrome",
+                "Inheritance": "AD",
+                "OMIM": "140000",
+                "NormalMax": 18,
+                "PathogenicMin": 22
+            }
+        ],
+        "MainReferenceRegion": "chr7:27335684-27335720",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "HOXD13",
+        "LocusStructure": "(GCG)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr2:176581179-176581224",
+        "RepeatUnit": "GCG",
+        "Gene": "HOXD13",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000128714",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 1996,
+        "Diseases": [
+            {
+                "Symbol": "SPD",
+                "Name": "Synpolydactyly",
+                "Inheritance": "AD",
+                "OMIM": "186300",
+                "NormalMax": 15,
+                "PathogenicMin": 22
+            }
+        ],
+        "MainReferenceRegion": "chr2:176581179-176581224",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "HTT",
+        "LocusStructure": "(CAG)*CAACAG(CCG)*",
+        "ReferenceRegion": [
+            "chr4:3073603-3073687",
+            "chr4:3073693-3073720"
+        ],
+        "RepeatUnit": "CAG",
+        "VariantId": [
+            "HTT",
+            "HTT_CCG"
+        ],
+        "VariantType": [
+            "Repeat",
+            "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
+        ],
+        "Gene": "HTT",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000197386",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 1993,
+        "Diseases": [
+            {
+                "Symbol": "HD",
+                "Name": "Huntington's disease",
+                "Inheritance": "AD",
+                "OMIM": "143100",
+                "NormalMax": 26,
+                "PathogenicMin": 36,
+                "IntermediateRange": "27-35"
+            }
+        ],
+        "MainReferenceRegion": "chr4:3073603-3073687",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "JPH3",
+        "LocusStructure": "(CTG)*",
+        "ReferenceRegion": "chr16:93675728-93675776",
+        "RepeatUnit": "CTG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "JPH3",
+        "GeneRegion": "coding: polyalanine/polyleucine",
+        "GeneId": "ENSG00000154118",
+        "DiscoveryMethod": "L, RED",
+        "DiscoveryYear": 2001,
+        "Diseases": [
+            {
+                "Symbol": "HDL2",
+                "Name": "Huntington disease-like 2",
+                "Inheritance": "AD",
+                "OMIM": "606438",
+                "NormalMax": 28,
+                "PathogenicMin": 40
+            }
+        ],
+        "MainReferenceRegion": "chr16:93675728-93675776",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "NUTM2B-AS1",
+        "LocusStructure": "(GGC)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr10:80695718-80695748",
+        "RepeatUnit": "GGC",
+        "Gene": "LOC642361",
+        "GeneRegion": "non-coding RNA",
+        "GeneId": "ENSG00000272447",
+        "DiscoveryMethod": "TRhist",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "OPML1",
+                "Name": "Oculopharyngeal myopathy with leukoencephalopathy 1",
+                "Inheritance": "AD",
+                "OMIM": "618637",
+                "NormalMax": 16,
+                "PathogenicMin": 161
+            }
+        ],
+        "MainReferenceRegion": "chr10:80695718-80695748",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "LRP12",
+        "LocusStructure": "(CGC)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr8:105716412-105716439",
+        "RepeatUnit": "CGC",
+        "Gene": "LRP12",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000147650",
+        "DiscoveryMethod": "TRhist",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "OPDM1",
+                "Name": "Oculopharyngodistal myopathy 1",
+                "Inheritance": "AD",
+                "OMIM": "164310",
+                "NormalMax": 45,
+                "PathogenicMin": 85
+            }
+        ],
+        "MainReferenceRegion": "chr8:105716412-105716439",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "MARCHF6",
+        "LocusStructure": "(ATTTY)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr5:10295528-10295593",
+        "RepeatUnit": "ATTTT",
+        "Gene": "MARCHF6",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000145495",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "FAME3",
+                "Name": "Familial adult myoclonic epilepsy 3",
+                "Inheritance": "AD",
+                "OMIM": "613608",
+                "PathogenicMin": 650
+            }
+        ],
+        "MainReferenceRegion": "chr5:10295528-10295593",
+        "PathogenicMotifs": [
+            "ATTTC"
+        ],
+        "BenignMotifs": [
+            "ATTTT"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "NAXE",
+        "LocusStructure": "(GGGCC)*",
+        "ReferenceRegion": "chr1:155728131-155728156",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "RepeatUnit": "GGGCC",
+        "Gene": "NAXE",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000163382",
+        "DiscoveryYear": "2024",
+        "Diseases": [
+            {
+                "Symbol": "NME",
+                "Name": "NAXE-related mitochondrial encephalopathy",
+                "Inheritance": "AR",
+                "OMIM": "617186",
+                "NormalMax": 7,
+                "PathogenicMin": 200
+            }
+        ],
+        "MainReferenceRegion": "chr1:155728131-155728156",
+        "Inheritance": "AR"
+    },
+    {
+        "LocusId": "NIPA1",
+        "LocusStructure": "(GCG)*",
+        "ReferenceRegion": "chr15:20458510-20458534",
+        "RepeatUnit": "GCG",
+        "VariantType": "Repeat",
+        "Gene": "NIPA1",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000170113",
+        "Diseases": [
+            {
+                "Symbol": "ALS",
+                "Name": "Amyotrophic lateral sclerosis",
+                "Inheritance": "AD",
+                "OMIM": "105400",
+                "NormalMax": 10,
+                "PathogenicMin": 11
+            }
+        ],
+        "MainReferenceRegion": "chr15:20458510-20458534",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "NOP56",
+        "LocusStructure": "(GGCCTG)*(CGCCTG)*",
+        "ReferenceRegion": [
+            "chr20:2683188-2683230",
+            "chr20:2683230-2683242"
+        ],
+        "RepeatUnit": "GGCCTG",
+        "VariantId": [
+            "NOP56",
+            "NOP56_CGCCTG"
+        ],
+        "VariantType": [
+            "Repeat",
+            "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            true,
+            false
+        ],
+        "Gene": "NOP56",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000101361",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2011,
+        "Diseases": [
+            {
+                "Symbol": "SCA36",
+                "Name": "Spinocerebellar ataxia 36",
+                "Inheritance": "AD",
+                "OMIM": "614153",
+                "NormalMax": 14,
+                "PathogenicMin": 650
+            }
+        ],
+        "MainReferenceRegion": "chr20:2683188-2683230",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "NOTCH2NLA",
+        "LocusStructure": "(GCC)*",
+        "ReferenceRegion": "chr1:145345676-145345697",
+        "RepeatUnit": "GCC",
+        "VariantType": "Repeat",
+        "Gene": "NOTCH2NLA",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000264343",
+        "Diseases": [],
+        "MainReferenceRegion": "chr1:145345676-145345697"
+    },
+    {
+        "LocusId": "NOTCH2NLC",
+        "LocusStructure": "(GGC)*",
+        "ReferenceRegion": "chr1:148519695-148519737",
+        "RepeatUnit": "GGC",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "NOTCH2NLC",
+        "GeneRegion": "coding: polyglycine",
+        "GeneId": "ENSG00000286219",
+        "DiscoveryMethod": "TRhist, L, WGS",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "NIID",
+                "Name": "Neuronal intranuclear inclusion disease",
+                "Inheritance": "AD",
+                "OMIM": "603472",
+                "NormalMax": 37,
+                "PathogenicMin": 66
+            },
+            {
+                "Symbol": "ETM6",
+                "Name": "Hereditary essential tremor type 6",
+                "Inheritance": "AD",
+                "OMIM": "618866",
+                "NormalMax": 41,
+                "PathogenicMin": 60
+            }
+        ],
+        "MainReferenceRegion": "chr1:148519695-148519737",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "PABPN1",
+        "LocusStructure": "(GCG)*",
+        "ReferenceRegion": "chr14:17522488-17522506",
+        "RepeatUnit": "GCG",
+        "VariantType": "Repeat",
+        "Gene": "PABPN1",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000100836",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 1998,
+        "Diseases": [
+            {
+                "Symbol": "OPMD",
+                "Name": "Oculopharyngeal muscular dystrophy",
+                "Inheritance": "AD",
+                "OMIM": "164300",
+                "NormalMax": 6,
+                "PathogenicMin": 7
+            }
+        ],
+        "MainReferenceRegion": "chr14:17522488-17522506",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "PABPN1__14-17522488-17522519-GCG",
+        "LocusStructure": "(GCG)*",
+        "ReferenceRegion": "chr14:17522488-17522519",
+        "RepeatUnit": "GCG",
+        "VariantType": "Repeat",
+        "Gene": "PABPN1",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000100836",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 1998,
+        "Diseases": [
+            {
+                "Symbol": "OPMD",
+                "Name": "Oculopharyngeal muscular dystrophy",
+                "Inheritance": "AD",
+                "OMIM": "164300",
+                "NormalMax": 10,
+                "PathogenicMin": 11
+            }
+        ],
+        "MainReferenceRegion": "chr14:17522488-17522519",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "PHOX2B",
+        "LocusStructure": "(GCN)*",
+        "ReferenceRegion": "chr4:41719745-41719805",
+        "RepeatUnit": "GCN",
+        "VariantType": "Repeat",
+        "Gene": "PHOX2B",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000109132",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 2003,
+        "Diseases": [
+            {
+                "Symbol": "CCHS",
+                "Name": "Central hypoventilation syndrome",
+                "Inheritance": "AD",
+                "OMIM": "209880",
+                "NormalMax": 20,
+                "PathogenicMin": 26
+            }
+        ],
+        "MainReferenceRegion": "chr4:41719745-41719805",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "PPP2R2B",
+        "LocusStructure": "(GCT)*",
+        "ReferenceRegion": "chr5:147414733-147414778",
+        "RepeatUnit": "GCT",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "PPP2R2B",
+        "GeneRegion": "coding: polyserine",
+        "GeneId": "ENSG00000156475",
+        "DiscoveryMethod": "L, RED",
+        "DiscoveryYear": 1999,
+        "Diseases": [
+            {
+                "Symbol": "SCA12",
+                "Name": "Spinocerebellar ataxia 12",
+                "Inheritance": "AD",
+                "OMIM": "604326",
+                "NormalMax": 32,
+                "PathogenicMin": 51
+            }
+        ],
+        "MainReferenceRegion": "chr5:147414733-147414778",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "PRDM12",
+        "LocusStructure": "(GCC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr9:142886569-142886593",
+        "RepeatUnit": "GCC",
+        "Gene": "PRDM12",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000130711",
+        "Diseases": [
+            {
+                "Symbol": "HSAN8",
+                "Name": "Hereditary sensory and autonomic neuropathy type 8",
+                "Inheritance": "AR",
+                "OMIM": "616488",
+                "NormalMax": 14,
+                "PathogenicMin": 18
+            }
+        ],
+        "MainReferenceRegion": "chr9:142886569-142886593",
+        "Inheritance": "AR"
+    },
+    {
+        "LocusId": "PRE-MIR7-2",
+        "LocusStructure": "(TTTG)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr15:86324038-86324054",
+        "RepeatUnit": "TTTG",
+        "Gene": "",
+        "GeneId": "",
+        "GeneRegion": "intergenic",
+        "Diseases": [
+            {
+                "Symbol": "CHNG3",
+                "Name": "Nongoitrous congenital hypothyroidism-3",
+                "Inheritance": "AD",
+                "OMIM": "609893",
+                "NormalMin": 4,
+                "PathogenicMin": 3,
+                "PathogenicMax": 3
+            }
+        ],
+        "MainReferenceRegion": "chr15:86324038-86324054",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "PRNP",
+        "LocusStructure": "(CCTCAGGGCGGTGGTGGCTGGGGGCAG)*(CCTCATGGTGGTGGCTGGGGGCAG)*",
+        "VariantType": [
+            "Repeat",
+            "Repeat"
+        ],
+        "DiscoverOfftargetRegions": [
+            false,
+            true
+        ],
+        "ReferenceRegion": [
+            "chr20:4738606-4738633",
+            "chr20:4738633-4738705"
+        ],
+        "RepeatUnit": "CCTCATGGTGGTGGCTGGGGGCAG",
+        "VariantId": [
+            "PRNP_CCTCAGGGCGGTGGTGGCTGGGGGCAG",
+            "PRNP"
+        ],
+        "Gene": "PRNP",
+        "GeneRegion": "coding: other",
+        "GeneId": "ENSG00000171867",
+        "Diseases": [
+            {
+                "Symbol": "CJD",
+                "Name": "Creutzfeldt-Jakob disease",
+                "Inheritance": "AD",
+                "OMIM": "123400",
+                "NormalMax": 4,
+                "PathogenicMin": 9
+            }
+        ],
+        "MainReferenceRegion": "chr20:4738633-4738705",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "RAI1",
+        "LocusStructure": "(TTTYA)*",
+        "ReferenceRegion": "chr17:17754961-17755053",
+        "RepeatUnit": "TTTTA",
+        "VariantType": "Repeat",
+        "Gene": "RAI1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000108557",
+        "DiscoveryYear": 2024,
+        "Diseases": [
+            {
+                "Symbol": "FAME8",
+                "Name": "Familial adult myoclonic epilepsy type 8",
+                "Inheritance": "AD",
+                "OMIM": "601068",
+                "PathogenicMin": 9
+            }
+        ],
+        "MainReferenceRegion": "chr17:17754961-17755053",
+        "PathogenicMotifs": [
+            "ATTTC"
+        ],
+        "BenignMotifs": [
+            "ATTTT"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "RAI1__17-17755024-17755053-TTTTA",
+        "LocusStructure": "(TTTTA)*",
+        "ReferenceRegion": "chr17:17755024-17755053",
+        "RepeatUnit": "TTTTA",
+        "VariantType": "Repeat",
+        "Gene": "RAI1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000108557",
+        "DiscoveryYear": 2024,
+        "Diseases": [
+            {
+                "Symbol": "FAME8",
+                "Name": "Familial adult myoclonic epilepsy type 8",
+                "Inheritance": "AD",
+                "OMIM": "601068",
+                "PathogenicMin": 9
+            }
+        ],
+        "MainReferenceRegion": "chr17:17755024-17755053",
+        "PathogenicMotifs": [
+            "ATTTC"
+        ],
+        "BenignMotifs": [
+            "ATTTT"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "RAPGEF2",
+        "LocusStructure": "(TTTYA)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr4:162693303-162693403",
+        "RepeatUnit": "TTTTA",
+        "Gene": "RAPGEF2",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000109756",
+        "DiscoveryMethod": "TRhist",
+        "DiscoveryYear": 2018,
+        "Diseases": [
+            {
+                "Symbol": "FAME7",
+                "Name": "Familial adult myoclonic epilepsy 7",
+                "Inheritance": "AD",
+                "OMIM": "618075",
+                "PathogenicMin": 60
+            }
+        ],
+        "MainReferenceRegion": "chr4:162693303-162693403",
+        "PathogenicMotifs": [
+            "TTTCA"
+        ],
+        "BenignMotifs": [
+            "TTTTA"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "RFC1",
+        "LocusStructure": "(AARRG)*",
+        "ReferenceRegion": "chr4:39318077-39318132",
+        "RepeatUnit": "AAAAG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "RFC1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000035928",
+        "DiscoveryMethod": "L, WGS",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "CANVAS",
+                "Name": "Cerebellar ataxia, neuropathy, and vestibular areflexia syndrome",
+                "Inheritance": "AR",
+                "OMIM": "614575",
+                "NormalMax": 11,
+                "PathogenicMin": 400
+            }
+        ],
+        "MainReferenceRegion": "chr4:39318077-39318132",
+        "PathogenicMotifs": [
+            "AAGGG",
+            "ACAGG",
+            "AGGGC"
+        ],
+        "BenignMotifs": [
+            "AAAAG",
+            "AAAGGG"
+        ],
+        "Inheritance": "AR"
+    },
+    {
+        "LocusId": "RILPL1",
+        "LocusStructure": "(GGC)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr12:123532573-123532603",
+        "RepeatUnit": "GGC",
+        "Gene": "RILPL1",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000188026",
+        "DiscoveryMethod": "L",
+        "DiscoveryYear": 2022,
+        "Diseases": [
+            {
+                "Symbol": "OPDM4",
+                "Name": "Oculopharyngodistal myopathy type 4",
+                "Inheritance": "AD",
+                "OMIM": "619790",
+                "NormalMax": 16,
+                "PathogenicMin": 120
+            }
+        ],
+        "MainReferenceRegion": "chr12:123532573-123532603",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "RUNX2",
+        "LocusStructure": "(GCN)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr6:45257567-45257609",
+        "RepeatUnit": "GCN",
+        "Gene": "RUNX2",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000124813",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 1997,
+        "Diseases": [
+            {
+                "Symbol": "CCD",
+                "Name": "Cleidocranial dysplasia",
+                "Inheritance": "AD",
+                "OMIM": "119600",
+                "NormalMax": 14,
+                "PathogenicMin": 17
+            }
+        ],
+        "MainReferenceRegion": "chr6:45257567-45257609",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "RUNX2__6-45257567-45257618-GCN",
+        "LocusStructure": "(GCN)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr6:45257567-45257618",
+        "RepeatUnit": "GCN",
+        "Gene": "RUNX2",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000124813",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 1997,
+        "Diseases": [
+            {
+                "Symbol": "CCD",
+                "Name": "Cleidocranial dysplasia",
+                "Inheritance": "AD",
+                "OMIM": "119600",
+                "NormalMax": 17,
+                "PathogenicMin": 20
+            }
+        ],
+        "MainReferenceRegion": "chr6:45257567-45257618",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "SAMD12",
+        "LocusStructure": "(RAAAT)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr8:119495250-119495315",
+        "RepeatUnit": "AAAAT",
+        "Gene": "SAMD12",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000177570",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2018,
+        "Diseases": [
+            {
+                "Symbol": "FAME1",
+                "Name": "Familial adult myoclonic epilepsy 1",
+                "Inheritance": "AD",
+                "OMIM": "601068",
+                "PathogenicMin": 97
+            }
+        ],
+        "MainReferenceRegion": "chr8:119495250-119495315",
+        "PathogenicMotifs": [
+            "TCAAA",
+            "TGAAA"
+        ],
+        "BenignMotifs": [
+            "TAAAA"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "SAMD12__8-119495247-119495353-AAAAT",
+        "LocusStructure": "(RAAAT)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr8:119495247-119495353",
+        "RepeatUnit": "AAAAT",
+        "Gene": "SAMD12",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000177570",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2018,
+        "Diseases": [
+            {
+                "Symbol": "FAME1",
+                "Name": "Familial adult myoclonic epilepsy 1",
+                "Inheritance": "AD",
+                "OMIM": "601068",
+                "PathogenicMin": 105
+            }
+        ],
+        "MainReferenceRegion": "chr8:119495247-119495353",
+        "PathogenicMotifs": [
+            "TCAAA",
+            "TGAAA"
+        ],
+        "BenignMotifs": [
+            "TAAAA"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "SOX3",
+        "LocusStructure": "(NGC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chrX:138816203-138816248",
+        "RepeatUnit": "NGC",
+        "Gene": "SOX3",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000134595",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 2002,
+        "Diseases": [
+            {
+                "Symbol": "XLMR",
+                "Name": "X-linked mental retardation with isolated growth hormone",
+                "Inheritance": "XR",
+                "OMIM": "300123",
+                "NormalMax": 15,
+                "PathogenicMin": 26
+            },
+            {
+                "Symbol": "PHPX",
+                "Name": "X-linked panhypopituitarism",
+                "Inheritance": "XR",
+                "OMIM": "312000",
+                "NormalMax": 15,
+                "PathogenicMin": 22
+            }
+        ],
+        "MainReferenceRegion": "chrX:138816203-138816248",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "STARD7",
+        "LocusStructure": "(RAAAT)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr2:96703674-96703729",
+        "RepeatUnit": "AAAAT",
+        "Gene": "STARD7",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000084090",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "FAME2",
+                "Name": "Familial adult myoclonic epilepsy 2",
+                "Inheritance": "AD",
+                "OMIM": "607876",
+                "PathogenicMin": 274
+            }
+        ],
+        "MainReferenceRegion": "chr2:96703674-96703729",
+        "PathogenicMotifs": [
+            "GAAAT"
+        ],
+        "BenignMotifs": [
+            "AAAAT"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "TAF1",
+        "LocusStructure": "(GAGGGA)*",
+        "ReferenceRegion": "chrX:69887200-69887228",
+        "RepeatUnit": "GAGGGA",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "TAF1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000147133",
+        "Diseases": [
+            {
+                "Symbol": "XDP",
+                "Name": "X-linked dystonia-parkinsonism",
+                "Inheritance": "XR",
+                "OMIM": "314250",
+                "PathogenicMin": 35,
+                "Note": "The pathogenic repeat lies within an SVA retrotransposon insertion that is absent from the reference genome. To date, all known cases are of Filipino descent."
+            }
+        ],
+        "MainReferenceRegion": "chrX:69887200-69887228",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "TAF1__X-69887153-69887230-AGAGGG",
+        "LocusStructure": "(AGAGGG)*",
+        "ReferenceRegion": "chrX:69887153-69887230",
+        "RepeatUnit": "AGAGGG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "TAF1",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000147133",
+        "Diseases": [
+            {
+                "Symbol": "XDP",
+                "Name": "X-linked dystonia-parkinsonism",
+                "Inheritance": "XR",
+                "OMIM": "314250",
+                "PathogenicMin": 35,
+                "Note": "The pathogenic repeat lies within an SVA retrotransposon insertion that is absent from the reference genome. To date, all known cases are of Filipino descent."
+            }
+        ],
+        "MainReferenceRegion": "chrX:69887153-69887230",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "TBC1D7",
+        "LocusStructure": "(GCC)*",
+        "ReferenceRegion": "chr6:13201742-13201772",
+        "RepeatUnit": "GCC",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "TBC1D7",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000145979",
+        "Diseases": [
+            {
+                "Symbol": "OPDM",
+                "Name": "Oculopharyngodistal myopathy",
+                "Inheritance": "AD",
+                "NormalMax": 60,
+                "PathogenicMin": 83
+            }
+        ],
+        "MainReferenceRegion": "chr6:13201742-13201772",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "TBP",
+        "LocusStructure": "(GCA)*",
+        "ReferenceRegion": "chr6:171935458-171935569",
+        "RepeatUnit": "GCA",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "TBP",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000112592",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 1999,
+        "Diseases": [
+            {
+                "Symbol": "SCA17",
+                "Name": "Spinocerebellar ataxia 17",
+                "Inheritance": "AD",
+                "OMIM": "607136",
+                "NormalMax": 40,
+                "PathogenicMin": 49
+            }
+        ],
+        "MainReferenceRegion": "chr6:171935458-171935569",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "TBX1",
+        "LocusStructure": "(GCN)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr22:20143615-20143660",
+        "RepeatUnit": "GCN",
+        "Gene": "TBX1",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000184058",
+        "Diseases": [
+            {
+                "Symbol": "TOF",
+                "Name": "Tetralogy of Fallot",
+                "Inheritance": "AD",
+                "OMIM": "187500",
+                "NormalMax": 15,
+                "PathogenicMin": 25
+            }
+        ],
+        "MainReferenceRegion": "chr22:20143615-20143660",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "TCF4",
+        "LocusStructure": "(CAG)*",
+        "ReferenceRegion": "chr18:55789235-55789286",
+        "RepeatUnit": "CAG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "TCF4",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000196628",
+        "DiscoveryMethod": "L, GWAS",
+        "DiscoveryYear": 2015,
+        "Diseases": [
+            {
+                "Symbol": "FECD3",
+                "Name": "Fuchs endothelial corneal dystrophy 3",
+                "Inheritance": "AD",
+                "OMIM": "613267",
+                "NormalMax": 39,
+                "PathogenicMin": 50
+            }
+        ],
+        "MainReferenceRegion": "chr18:55789235-55789286",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "THAP11",
+        "LocusStructure": "(CAG)*",
+        "ReferenceRegion": "chr16:73638637-73638724",
+        "RepeatUnit": "CAG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "THAP11",
+        "GeneRegion": "coding: polyglutamine",
+        "GeneId": "ENSG00000168286",
+        "DiscoveryMethod": "L, LRS",
+        "DiscoveryYear": 2023,
+        "Diseases": [
+            {
+                "Symbol": "SCA",
+                "Name": "Spinocerebellar ataxia",
+                "Inheritance": "AD",
+                "NormalMax": 38,
+                "PathogenicMin": 45
+            }
+        ],
+        "MainReferenceRegion": "chr16:73638637-73638724",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "TMEM185A",
+        "LocusStructure": "(CGCCGT)*(CGC)*",
+        "ReferenceRegion": [
+            "chrX:147897524-147897536",
+            "chrX:147897536-147897554"
+        ],
+        "RepeatUnit": "CGC",
+        "VariantType": [
+            "Repeat",
+            "Repeat"
+        ],
+        "Gene": "TMEM185A",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000269556",
+        "Diseases": [],
+        "MainReferenceRegion": "chrX:147897536-147897554",
+        "VariantId": [
+            "TMEM185A_CGCCGT",
+            "TMEM185A"
+        ]
+    },
+    {
+        "LocusId": "TNRC6A",
+        "LocusStructure": "(TTTYA)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr16:24890367-24890427",
+        "RepeatUnit": "TTTTA",
+        "Gene": "TNRC6A",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000090905",
+        "DiscoveryMethod": "TRhist",
+        "DiscoveryYear": 2018,
+        "Diseases": [
+            {
+                "Symbol": "FAME6",
+                "Name": "Familial adult myoclonic epilepsy 6",
+                "Inheritance": "AD",
+                "OMIM": "618074",
+                "PathogenicMin": 1100
+            }
+        ],
+        "MainReferenceRegion": "chr16:24890367-24890427",
+        "PathogenicMotifs": [
+            "TTTCA"
+        ],
+        "BenignMotifs": [
+            "TTTTA"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "VWA1",
+        "LocusStructure": "(GGCGCGGAGC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr1:870158-870178",
+        "RepeatUnit": "GGCGCGGAGC",
+        "Gene": "VWA1",
+        "GeneRegion": "coding: other",
+        "GeneId": "ENSG00000179403",
+        "Diseases": [
+            {
+                "Symbol": "HMN",
+                "Name": "Hereditary motor neuropathy",
+                "Inheritance": "AR",
+                "OMIM": "619216",
+                "NormalMax": 2,
+                "PathogenicMin": 3
+            }
+        ],
+        "MainReferenceRegion": "chr1:870158-870178",
+        "Inheritance": "AR"
+    },
+    {
+        "LocusId": "XYLT1",
+        "LocusStructure": "(GCC)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr16:17477954-17478002",
+        "RepeatUnit": "GCC",
+        "Gene": "XYLT1",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000103489",
+        "DiscoveryMethod": "ADO, Me",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "DBQD2",
+                "Name": "Desbuquois dysplasia 2",
+                "Inheritance": "AR",
+                "OMIM": "615777",
+                "NormalMax": 20,
+                "PathogenicMin": 72
+            }
+        ],
+        "MainReferenceRegion": "chr16:17477954-17478002",
+        "Inheritance": "AR"
+    },
+    {
+        "LocusId": "YEATS2",
+        "LocusStructure": "(TTTYA)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr3:186521667-186521702",
+        "RepeatUnit": "TTTTA",
+        "Gene": "YEATS2",
+        "GeneRegion": "intron",
+        "GeneId": "ENSG00000163872",
+        "DiscoveryMethod": "L, ExScr",
+        "DiscoveryYear": 2019,
+        "Diseases": [
+            {
+                "Symbol": "FAME4",
+                "Name": "Familial adult myoclonic epilepsy 4",
+                "Inheritance": "AD",
+                "OMIM": "615127",
+                "PathogenicMin": 1000
+            }
+        ],
+        "MainReferenceRegion": "chr3:186521667-186521702",
+        "PathogenicMotifs": [
+            "TTTCA"
+        ],
+        "BenignMotifs": [
+            "TTTTA"
+        ],
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ZFHX3",
+        "LocusStructure": "(GCC)*",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "ReferenceRegion": "chr16:78605502-78605568",
+        "RepeatUnit": "GCC",
+        "Gene": "ZFHX3",
+        "GeneRegion": "coding: polyglycine",
+        "GeneId": "ENSG00000140836",
+        "DiscoveryMethod": "L, WGS",
+        "DiscoveryYear": 2023,
+        "Diseases": [
+            {
+                "Symbol": "SCA4",
+                "Name": "Spinocerebellar ataxia 4",
+                "Inheritance": "AD",
+                "OMIM": "600223",
+                "NormalMax": 26,
+                "PathogenicMin": 46
+            }
+        ],
+        "MainReferenceRegion": "chr16:78605502-78605568",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ZIC2",
+        "LocusStructure": "(GCN)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chr13:99196358-99196403",
+        "RepeatUnit": "GCN",
+        "Gene": "ZIC2",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000043355",
+        "DiscoveryMethod": "L, CGA",
+        "DiscoveryYear": 2001,
+        "Diseases": [
+            {
+                "Symbol": "HPE5",
+                "Name": "Holoprosencephaly 5",
+                "Inheritance": "AD",
+                "OMIM": "609637",
+                "NormalMax": 15,
+                "PathogenicMin": 25
+            }
+        ],
+        "MainReferenceRegion": "chr13:99196358-99196403",
+        "Inheritance": "AD"
+    },
+    {
+        "LocusId": "ZIC3",
+        "LocusStructure": "(GCC)*",
+        "VariantType": "Repeat",
+        "ReferenceRegion": "chrX:135876774-135876804",
+        "RepeatUnit": "GCC",
+        "Gene": "ZIC3",
+        "GeneRegion": "coding: polyalanine",
+        "GeneId": "ENSG00000156925",
+        "Diseases": [
+            {
+                "Symbol": "VACTERLX",
+                "Name": "X-linked VACTERL syndrome",
+                "Inheritance": "XR",
+                "OMIM": "314390",
+                "NormalMax": 10,
+                "PathogenicMin": 12
+            }
+        ],
+        "MainReferenceRegion": "chrX:135876774-135876804",
+        "Inheritance": "XR"
+    },
+    {
+        "LocusId": "ZNF713",
+        "LocusStructure": "(GCG)*",
+        "ReferenceRegion": "chr7:56047894-56047939",
+        "RepeatUnit": "GCG",
+        "VariantType": "Repeat",
+        "DiscoverOfftargetRegions": true,
+        "Gene": "ZNF713",
+        "GeneRegion": "5'-UTR",
+        "GeneId": "ENSG00000178665",
+        "Diseases": [
+            {
+                "Symbol": "FRA7A",
+                "Name": "Autism spectrum disorder associated with fragile site FRA7A",
+                "Inheritance": "AD",
+                "PathogenicMin": 450
+            }
+        ],
+        "MainReferenceRegion": "chr7:56047894-56047939"
+    }
+]

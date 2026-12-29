@@ -1,14 +1,22 @@
 This folder contains catalogs of known disease-associated TR loci in a format that can be used with [ExpansionHunter](https://github.com/Illumina/ExpansionHunter) or [TRGT](https://github.com/PacificBiosciences/trgt).
-The catalogs also include loci that are not currently considered causal for any Mendelian disease, but that were historically listed as candidate disease loci and so were often included in publications that cataloged disease-associated STRs. These loci have an empty `Diseases` list. The GRCh38 catalogs include 7 such loci (BCLAF3, C11ORF80, CSNK1E, DMD, FRA10AC1, NOTCH2NLA, TMEM185A), while the GRCh37 catalogs include 5 of them (BCLAF3, C11ORF80, CSNK1E, DMD, FRA10AC1). NOTCH2NLA and TMEM185A are left out of the GRCh37 catalogs because they don't lift over cleanly from GRCh38: NOTCH2NLA maps onto the same GRCh37 bases as NOTCH2NLC, and part of the TMEM185A repeat is missing from GRCh37.
+The catalogs also include loci that are not currently considered causal for any Mendelian disease, but that were historically listed as candidate disease loci and so were often included in publications that cataloged disease-associated STRs. These loci have an empty `Diseases` list. The GRCh38 and CHM13 catalogs include 7 such loci (BCLAF3, C11ORF80, CSNK1E, DMD, FRA10AC1, NOTCH2NLA, TMEM185A), while the GRCh37 catalogs include 5 of them (BCLAF3, C11ORF80, CSNK1E, DMD, FRA10AC1). NOTCH2NLA and TMEM185A are left out of the GRCh37 catalogs because they don't lift over cleanly from GRCh38: NOTCH2NLA maps onto the same GRCh37 bases as NOTCH2NLC, and part of the TMEM185A repeat is missing from GRCh37.
 
 **TRGT catalogs:**
 
-There are two versions of the TRGT catalog: one with, and one without adjacent repeats (such as the CCG repeat next to the main CAG repeat at the HTT locus). 
+There are two versions of the TRGT catalog, each for GRCh38 and CHM13: one with, and one without adjacent repeats (such as the CCG repeat next to the main CAG repeat at the HTT locus). 
+
+TRGT doesn't support ambiguity codes other than `N` in motifs, so where the ExpansionHunter catalogs have motifs like `TTTYA`, the TRGT catalogs have the reference motif (`TTTTA`), and at `RFC1` they list the known motifs instead of `AARRG`.
 
 
 **ExpansionHunter catalogs:**
 
-There are four versions of the ExpansionHunter catalog: for GRCh38 and GRCh37, with and without off-target regions.
+There are five versions of the ExpansionHunter catalog: for GRCh38 and GRCh37, with and without off-target regions, and for CHM13 (T2T-CHM13v2.0, also called hs1) without off-target regions.
+
+The CHM13 catalogs have the same loci, motifs and locus structures as the GRCh38 catalogs. Their coordinates were lifted over from GRCh38 the same way as in the [TRExplorer catalog](https://github.com/broadinstitute/trexplorer-catalog), and then adjusted at these loci:
+* `CNBP`, `FAM193B`, `FGF14` and `LRP12` - the boundaries were moved by 1 to 5 bases so that each repeat consists of whole copies of its motif
+* the 2nd `RAI1` definition - the start was moved by 5 bases to the end of the interruption in the repeat, which is where it starts in GRCh38
+* `NOTCH2NLA`, `NOTCH2NLC`, `TMEM185A` and `XYLT1` - these don't lift over cleanly, so they were located by aligning the sequence around them
+* `XYLT1` - the CHM13 catalogs use the GCC repeat that expands (16 copies in CHM13). GRCh38 is missing this repeat, so the GRCh38 catalogs use the short GCC repeat just upstream of it (5 copies in GRCh38). Repeat counts at this locus therefore can't be compared between GRCh38 and CHM13.
 
 [ExpansionHunter docs](https://github.com/Illumina/ExpansionHunter/blob/master/docs/04_VariantCatalogFiles.md) describe the `LocusId`, `LocusStructure`, `ReferenceRegion`, `VariantType`, `VariantId` and `OfftargetRegions` fields in more detail. 
 These fields modify ExpansionHunter behavior for each locus. 

@@ -591,9 +591,9 @@ class TestSortCatalogRecords(unittest.TestCase):
 class TestTrgtFormatOutput(unittest.TestCase):
     """A TRGT catalog has to come back out as a TRGT catalog, one this repo's reader can read again."""
 
-    # from str_analysis/variant_catalogs/catalog.GRCh38.with_adjacent_repeats.TRGT.bed and
-    # catalog.GRCh38.TRGT.bed: one motif, several motifs, and RFC1, whose IUPAC motif a plain BED row
-    # can't carry, since the plain BED reader only accepts ACGTN
+    # one motif, several motifs (both from
+    # str_analysis/variant_catalogs/catalog.GRCh38.with_adjacent_repeats.TRGT.bed), and an IUPAC motif,
+    # which a plain BED row can't carry, since the plain BED reader only accepts ACGTN
     TRGT_ROWS = [
         "chr1\t1435798\t1435818\tID=VWA1;MOTIFS=GGCGCGGAGC;STRUC=(GGCGCGGAGC)n",
         "chr10\t93702516\t93702546\tID=FRA10AC1;MOTIFS=CCA,CCG;STRUC=(CCA)n(CCG)n",
