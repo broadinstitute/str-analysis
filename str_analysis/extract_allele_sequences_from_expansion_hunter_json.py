@@ -2,11 +2,12 @@
 
 Sibling of extract_allele_sequences_from_vcf.py, for the one tool whose sequence has to come from a different
 source format: ExpansionHunter's VCF ALT is a symbolic allele ("<STR12>"), never an actual sequence, so it can't be
-parsed the way TRGT/ATaRVa/HipSTR's VCFs are. What IS available is the "ConsensusSequences" field the bw2 fork can
-write to its JSON output (docs @ https://github.com/Illumina/ExpansionHunter/blob/master/docs/05_OutputJsonFiles.md,
-plus the bw2-only reviewer/ConsensusSequence.cpp) -- a real base-level consensus built from realigned reads, one
-string per allele, ordered short-then-long (same order as "Genotype"). It's off by default (kept off in this
-project's genotyping runs to keep the regenerated truth-set JSON lean -- see expansion_hunter_pipeline.py's
+parsed the way TRGT/ATaRVa/HipSTR's VCFs are. What IS available are the consensus sequences the bw2 fork can
+write to its JSON output (docs @ https://github.com/bw2/ExpansionHunter/blob/master/docs/05_OutputJsonFiles.md)
+-- a real base-level consensus built from realigned reads, one string per allele, ordered short-then-long (same order
+as "Genotype"). ExpansionHunter v7 writes them as the "ConsensusSequence" of each entry in the locus's "Haplotypes",
+and earlier versions as the "ConsensusSequences" list of the repeat. They are written by default, but this project's
+genotyping runs turn them off to keep the regenerated truth-set JSON lean (see expansion_hunter_pipeline.py's
 enable_consensus_sequences); a run for the sequence-accuracy benchmark must pass enable_consensus_sequences=True.
 
 ExpansionHunter marks ambiguous bases it couldn't resolve from the reads as 'N'. Those are real "we don't know"
@@ -31,12 +32,13 @@ produced for the same locus; see "Consensus sequences in fast genotyping mode" i
 docs/05_OutputJsonFiles.md for the full list of differences. Loci genotyped by the fast path are flagged with
 "QuickGenotype": true in the json.
 
-Allele shapes: a heterozygous call carries one consensus per allele, while a homozygous call carries a SINGLE
-consensus covering both of its identical alleles (both paths do this) -- that one is duplicated into both output
-slots, exactly as a haploid call is. A locus contributes no_call/no_call when ExpansionHunter didn't genotype it at
-all (no "Genotype" key), when consensus sequences were disabled or couldn't be built, or when the shape is anything
-other than those two. A locus with more than one repeat variant is also always no_call/no_call, since
-locus/LocusAnalyzer.cpp explicitly skips consensus-building for those ("multiple repeat variants not supported").
+Allele shapes: a heterozygous call carries one consensus per allele, while a homozygous call usually carries a SINGLE
+consensus covering both of its alleles (both paths do this) -- that one is duplicated into both output slots, exactly
+as a haploid call is. A homozygous call whose alleles have different sequences carries both of them. A locus
+contributes no_call/no_call when ExpansionHunter didn't genotype it at all (no "Genotype" key), when consensus
+sequences were disabled or couldn't be built, or when the shape is anything other than those. A locus with more than
+one repeat variant is also always no_call/no_call: its consensus sequences, which only ExpansionHunter v7 writes, cover
+all of its repeats, so they aren't the sequences of any one of them.
 ref_mismatch (from the VCF extractor) doesn't apply here: there's no REF/ALT trimmed against a reference interval,
 just the tool's own consensus.
 """
@@ -70,8 +72,7 @@ def extract_allele_sequences_from_locus_json(locus_json):
     for candidate in locus_json.get("Variants", {}).values():
         if "Genotype" in candidate:
             if variant_json is not None:
-                # more than one genotyped repeat variant at this locus -- LocusAnalyzer.cpp doesn't build a
-                # consensus for these either, so there's nothing to extract
+                # more than one genotyped variant at this locus -- there's no consensus of a single repeat to extract
                 return make_row(locus_id, extraction_status=EXTRACTION_MULTIALLELIC)
             variant_json = candidate
 
@@ -82,29 +83,30 @@ def extract_allele_sequences_from_locus_json(locus_json):
     if len(genotype_fields) > 2:
         return make_row(locus_id, extraction_status=EXTRACTION_MULTIALLELIC)
 
-    # ExpansionHunter writes one consensus per allele, so a homozygous call repeats its consensus. Earlier versions
-    # wrote ONE consensus for a homozygous call's identical alleles, so "one sequence per allele" and "one sequence
-    # for an N-ploid homozygous call" are both valid shapes. Anything else is unexpected and is treated as no data
-    # rather than guessed at.
-    consensus_sequences = variant_json.get("ConsensusSequences")
+    # ExpansionHunter writes one consensus per allele, but usually ONE for a homozygous call's identical alleles (some
+    # versions repeat it), so "one sequence per allele" and "one sequence for an N-ploid homozygous call" are both
+    # valid shapes. Anything else is unexpected and is treated as no data rather than guessed at.
+    consensus_sequences = variant_json.get("ConsensusSequences") or [
+        haplotype["ConsensusSequence"] for haplotype in locus_json.get("Haplotypes", [])
+        if "ConsensusSequence" in haplotype]
     is_homozygous = len(set(genotype_fields)) == 1
     if not consensus_sequences or not (
             len(consensus_sequences) == len(genotype_fields) or (len(consensus_sequences) == 1 and is_homozygous)):
         # no consensus available for this locus (e.g. --dont-output-consensus-sequences was used, or the read
-        # support was too poor to build one), or a malformed/unexpected ConsensusSequences shape
+        # support was too poor to build one), or an unexpected number of them
         return make_row(locus_id)
 
     sequences = list(consensus_sequences)
     statuses = [CALLED] * len(sequences)
     if len(sequences) == 1:
-        # Either a haploid call (male chrX/chrY outside the PAR) or, from an earlier ExpansionHunter version, a
-        # homozygous diploid call (one consensus covering both identical alleles). The truth set stores HEMI loci as a duplicated diploid genotype, and
+        # Either a haploid call (male chrX/chrY outside the PAR) or a homozygous diploid call (one consensus covering
+        # both identical alleles). The truth set stores HEMI loci as a duplicated diploid genotype, and
         # add_tool_results_columns.py mirrors that for the repeat-count columns, so duplicate here too rather than
         # leaving Allele 2 as a no-call -- which would drop every homozygous locus from the benchmark.
         sequences.append(sequences[0])
         statuses.append(CALLED)
 
-    # defensively re-sort short-first (ExpansionHunter already writes Genotype/ConsensusSequences in that order --
+    # defensively re-sort short-first (ExpansionHunter already writes Genotype and the sequences in that order --
     # see JsonWriter.cpp's alleleRank<=0 -> shortAlleleSizeInUnitsCi() -- but matching how the VCF extractor orders
     # its output costs nothing and doesn't depend on that ordering holding in every ExpansionHunter version)
     sequences, statuses = map(list, zip(*sorted(zip(sequences, statuses), key=lambda pair: len(pair[0]))))
@@ -150,10 +152,10 @@ def process_expansion_hunter_json_files(json_paths, output_path, show_progress_b
 
     print(f"Parsed {counters['total']:,d} loci from {len(json_paths):,d} file(s):")
     print(f"{counters[EXTRACTION_OK]:12,d} loci extracted ok")
-    print(f"{counters[EXTRACTION_MULTIALLELIC]:12,d} loci skipped: multiple repeat variants (no consensus built)")
+    print(f"{counters[EXTRACTION_MULTIALLELIC]:12,d} loci skipped: multiple repeat variants")
     print(f"{counters['no_genotype']:12,d} loci skipped: ExpansionHunter didn't genotype them")
     print(f"{counters[CALLED]:12,d} alleles called, {counters[NO_CALL]:,d} alleles not called "
-          f"(no ConsensusSequences, e.g. --dont-output-consensus-sequences)")
+          f"(no consensus sequence, e.g. --dont-output-consensus-sequences)")
     print(f"Wrote {counters['total'] - counters['no_genotype']:,d} rows to {output_path}")
 
     return counters

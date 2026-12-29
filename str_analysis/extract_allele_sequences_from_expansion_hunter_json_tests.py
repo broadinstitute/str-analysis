@@ -4,8 +4,8 @@ from str_analysis.extract_allele_sequences_from_vcf import CALLED, NO_CALL, EXTR
 from str_analysis.extract_allele_sequences_from_expansion_hunter_json import extract_allele_sequences_from_locus_json
 
 
-def locus(locus_id, variants):
-    return {"LocusId": locus_id, "Variants": variants}
+def locus(locus_id, variants, **more_fields):
+    return {"LocusId": locus_id, "Variants": variants, **more_fields}
 
 
 class Tests(unittest.TestCase):
@@ -61,6 +61,24 @@ class Tests(unittest.TestCase):
         }))
         self.assertEqual(row["AlleleStatus: Allele 1"], NO_CALL)
         self.assertEqual(row["AlleleStatus: Allele 2"], NO_CALL)
+
+    def test_consensus_sequences_in_haplotypes(self):
+        # ExpansionHunter v7 writes each sequence in an entry of the locus's Haplotypes. A homozygous call has one entry,
+        # or two if its alleles have different sequences.
+        for genotype, sequences, expected in (
+                ("5/8", ["A" * 5, "A" * 8], ["A" * 5, "A" * 8]),
+                ("5/5", ["A" * 5], ["A" * 5] * 2),
+                ("5/5", ["AAAAC", "AAAAA"], ["AAAAC", "AAAAA"]),
+                ("5", ["A" * 5], ["A" * 5] * 2),
+                ("5/8", [], ["", ""])):
+            with self.subTest(genotype=genotype, sequences=sequences):
+                haplotypes = [{"AlleleSize": 5, "Depth": 9.0, "ConsensusSequence": sequence} for sequence in sequences]
+                row = extract_allele_sequences_from_locus_json(locus(
+                    "chr1-1-10-A", {"1-1-10-A": {"Genotype": genotype}},
+                    Haplotypes=haplotypes or [{"AlleleSize": 5, "Depth": 9.0}, {"AlleleSize": 8, "Depth": 7.0}]))
+                self.assertEqual([row["AlleleSequence: Allele 1"], row["AlleleSequence: Allele 2"]], expected)
+                self.assertEqual([row["AlleleStatus: Allele 1"], row["AlleleStatus: Allele 2"]],
+                                 [CALLED if sequences else NO_CALL] * 2)
 
     def test_missing_consensus_sequences_is_no_call(self):
         # Genotype present (ExpansionHunter did call it) but no ConsensusSequences (e.g. consensus sequences were
