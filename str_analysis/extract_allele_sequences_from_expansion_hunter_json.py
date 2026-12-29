@@ -6,9 +6,9 @@ parsed the way TRGT/ATaRVa/HipSTR's VCFs are. What IS available are the consensu
 write to its JSON output (docs @ https://github.com/bw2/ExpansionHunter/blob/master/docs/05_OutputJsonFiles.md)
 -- a real base-level consensus built from realigned reads, one string per allele, ordered short-then-long (same order
 as "Genotype"). ExpansionHunter v7 writes them as the "ConsensusSequence" of each entry in the locus's "Haplotypes",
-and earlier versions as the "ConsensusSequences" list of the repeat. They are written by default, but this project's
-genotyping runs turn them off to keep the regenerated truth-set JSON lean (see expansion_hunter_pipeline.py's
-enable_consensus_sequences); a run for the sequence-accuracy benchmark must pass enable_consensus_sequences=True.
+and earlier versions as the "ConsensusSequences" list of the repeat. They are written by default, but
+tool_comparison/hail_batch_pipelines/expansion_hunter_pipeline.py in https://github.com/broadinstitute/str-truth-set
+turns them off to keep the JSON lean, unless it's run with enable_consensus_sequences=True.
 
 ExpansionHunter marks ambiguous bases it couldn't resolve from the reads as 'N'. Those are real "we don't know"
 positions, not evidence of a match, so add_sequence_accuracy_columns.py's edit-distance calculation never lets an
