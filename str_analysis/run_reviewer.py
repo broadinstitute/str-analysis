@@ -117,6 +117,12 @@ def compute_loci_to_process(args):
 		raise ValueError(f"'LocusResults' key not found in {args.json}")
 
 	for locus_id, locus_results in expansion_hunter_output_json["LocusResults"].items():
+		if "Variants" not in locus_results:
+			# ExpansionHunter writes a record without Variants for each locus it skipped (eg. too close to a contig end)
+			if args.verbose:
+				print(f"Skipping {locus_id} because ExpansionHunter skipped it")
+			continue
+
 		if args.use_threshold:
 			threshold = args.use_threshold
 		else:

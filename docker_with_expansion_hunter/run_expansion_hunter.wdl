@@ -32,7 +32,7 @@ workflow RunExpansionHunter {
         String? requester_pays_project
 
         # The latest image built from docker_with_expansion_hunter/ (see sha256_dockerhub.txt)
-        String docker = "weisburd/str-analysis-with-expansion-hunter@sha256:e81281bc4bd9bc35c4ed2e4c7caf77fb5fe5fb3f82bb24ed5d9528b0223241c8"
+        String docker = "weisburd/str-analysis-with-expansion-hunter@sha256:f049b3870a53a743cece8fb5168e3c36df98f84bf0d53c13cbd6e371ff148b29"
         Int checkpoint_interval_seconds = 600
         Int? expansion_hunter_disk_size_gb
         String expansion_hunter_disk_type = "HDD"
@@ -224,10 +224,10 @@ task ExpansionHunter {
         #   the docker input with an older image still uses 150.
         # - --sex is lower-cased because ExpansionHunter accepts only 'male' or 'female', while sample tables often have
         #   'Male' or 'Female'.
-        # - Consensus allele sequences (ConsensusSequences) are written by default, so there's no
-        #   --dont-output-consensus-sequences. Both they and the motif composition from --output-motif-composition
-        #   all-loci are written for every locus that has a single repeat; motif composition also requires a motif of
-        #   at least 2bp and at most a third of the read length.
+        # - The consensus sequence of each allele is written by default (see Haplotypes in ExpansionHunter's
+        #   docs/05_OutputJsonFiles.md), so there's no --disable-consensus-sequences. The motif counts and longest pure
+        #   segments from --output-motif-composition all-loci are written for every locus that has a single repeat with
+        #   a motif of at least 2bp and at most a third of the read length.
         EXPANSION_HUNTER_ARGS=(
             --analysis-mode optimized-streaming
             --sample-id ~{sample_id}
