@@ -79,15 +79,8 @@ RUN wget -q https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cl
 
 ENV PATH=/google-cloud-sdk/bin:$PATH
 
-# install dependencies for ExpansionHunter build
-RUN apt-get update && apt-get install --no-install-recommends --yes \
-    build-essential \
-    libncursesw5-dev
-
-RUN python3 -m pip install --upgrade cmake
-
 # install official Illumina ExpansionHunter v5.0.0 prebuilt binary as IlluminaExpansionHunter
-# (installed before the fork below so this pinned, stable layer stays cached when the fork's master.zip changes)
+# (installed before the fork below so this pinned, stable layer stays cached when the fork changes)
 ENV ILLUMINA_EXPANSION_HUNTER_VERSION="5.0.0"
 RUN wget -q https://github.com/Illumina/ExpansionHunter/releases/download/v${ILLUMINA_EXPANSION_HUNTER_VERSION}/ExpansionHunter-v${ILLUMINA_EXPANSION_HUNTER_VERSION}-linux_x86_64.tar.gz \
 	&& tar xzf ExpansionHunter-v${ILLUMINA_EXPANSION_HUNTER_VERSION}-linux_x86_64.tar.gz \
@@ -95,35 +88,11 @@ RUN wget -q https://github.com/Illumina/ExpansionHunter/releases/download/v${ILL
 	&& chmod 755 /usr/local/bin/IlluminaExpansionHunter \
 	&& rm -r ExpansionHunter-v${ILLUMINA_EXPANSION_HUNTER_VERSION}-linux_x86_64 ExpansionHunter-v${ILLUMINA_EXPANSION_HUNTER_VERSION}-linux_x86_64.tar.gz
 
-# install mimalloc (faster allocator; ~30% faster genotyping with lower peak RSS, byte-identical output).
-# Built from source so its CMake config is installed and the ExpansionHunter fork's find_package(mimalloc) links it.
-# (before the fork build below so this stable layer stays cached when the fork's master.zip changes)
-ENV MIMALLOC_VERSION="2.1.7"
-RUN wget -q https://github.com/microsoft/mimalloc/archive/refs/tags/v${MIMALLOC_VERSION}.tar.gz \
-	&& tar xzf v${MIMALLOC_VERSION}.tar.gz \
-	&& rm v${MIMALLOC_VERSION}.tar.gz \
-	&& cd mimalloc-${MIMALLOC_VERSION} \
-	&& mkdir build \
-	&& cd build \
-	&& cmake .. -DCMAKE_BUILD_TYPE=Release -DMI_BUILD_TESTS=OFF \
-	&& make -j$(nproc) \
-	&& make install \
-	&& cd / \
-	&& rm -r mimalloc-${MIMALLOC_VERSION}
-
-# install ExpansionHunter fork. Shallow-cloned (not a zip archive) so .git is present and
-# ehunter/CMakeLists.txt's `git rev-parse`/`git log` calls can embed the real commit SHA/date into the
-# "Version" field of the output JSON, instead of silently falling back to "unknown" (a zip archive has
-# no .git at all).
-RUN git clone --depth 1 https://github.com/bw2/ExpansionHunter.git \
-	&& cd ExpansionHunter \
-	&& mkdir build \
-	&& cd build \
-	&& cmake .. \
-	&& make \
-	&& cp install/bin/ExpansionHunter /usr/local/bin/ \
-	&& cd / \
-	&& rm -r ExpansionHunter
+# install ExpansionHunter fork (v7, written in Rust): copy the binary from its own image, which is also based on bookworm.
+# A push to https://github.com/bw2/ExpansionHunter rebuilds that image and then this one.
+COPY --from=weisburd/expansion-hunter:latest /usr/bin/ExpansionHunter /usr/local/bin/ExpansionHunter
+# fail the build if a library that it needs is missing
+RUN ExpansionHunter --version
 
 
 # install REViewer fork
