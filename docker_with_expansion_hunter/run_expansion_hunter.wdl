@@ -32,7 +32,7 @@ workflow RunExpansionHunter {
         String? requester_pays_project
 
         # The latest image built from docker_with_expansion_hunter/ (see sha256_dockerhub.txt)
-        String docker = "weisburd/str-analysis-with-expansion-hunter@sha256:f049b3870a53a743cece8fb5168e3c36df98f84bf0d53c13cbd6e371ff148b29"
+        String docker = "weisburd/str-analysis-with-expansion-hunter@sha256:6784692e1189bd1c31812ebd482a6e3f36ade3791ab4bb10797ee9ba35c1b96b"
         Int checkpoint_interval_seconds = 600
         Int? expansion_hunter_disk_size_gb
         String expansion_hunter_disk_type = "HDD"

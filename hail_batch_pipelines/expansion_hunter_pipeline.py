@@ -6,8 +6,8 @@ import re
 from str_analysis.utils.file_utils import file_exists
 from step_pipeline import pipeline, Backend, Localize, Delocalize
 
-# Built from bw2/ExpansionHunter e83a702, which embeds the 2026-12-16 genotype-quality model
-DOCKER_IMAGE = "weisburd/str-analysis-with-expansion-hunter@sha256:e81281bc4bd9bc35c4ed2e4c7caf77fb5fe5fb3f82bb24ed5d9528b0223241c8"
+# Built from bw2/ExpansionHunter 42e45d1 (v7.0.0), which embeds the 20261221 genotype-quality model
+DOCKER_IMAGE = "weisburd/str-analysis-with-expansion-hunter@sha256:6784692e1189bd1c31812ebd482a6e3f36ade3791ab4bb10797ee9ba35c1b96b"
 #DOCKER_IMAGE = "gcr.io/bw2-rare-disease/ehd-bw2:latest"
 
 REFERENCE_FASTA_PATH = "gs://gcp-public-data--broad-references/hg38/v0/Homo_sapiens_assembly38.fasta"
@@ -32,7 +32,8 @@ def main():
     parser.add_argument("--catalog", default=CATALOG, help="Path of variant catalog json file")
     parser.add_argument("--reference-fasta", default=REFERENCE_FASTA_PATH)
     parser.add_argument("--reference-fasta-fai", default=REFERENCE_FASTA_FAI_PATH)
-    parser.add_argument("--analysis-mode", default="streaming", choices=("seeking", "streaming"),
+    parser.add_argument("--analysis-mode", default="optimized-streaming",
+                        choices=("seeking", "optimized-streaming"),
                         help="ExpansionHunter analysis mode")
     parser.add_argument("--cpu", type=int, help="Number of CPUs to use")
     parser.add_argument("--input-read-data", default=READ_DATA_PATH)
@@ -42,6 +43,10 @@ def main():
     parser.add_argument("-r", "--run-reviewer-on-locus", action="append",
                         help="Generate REViewer read visualizations for a specific locus")
     parser.add_argument("--output-dir", default=OUTPUT_BASE_DIR)
+    # optimized-streaming mode should take ~2 CPU-hours for the default catalog (4.9M loci) and a 30x genome,
+    # extrapolated from the 10,832 loci in chr20:30-35Mb
+    parser.add_argument("--genotyping-timeout-seconds", type=int, default=3*60*60,
+                        help="Time limit of the ExpansionHunter step; set it to about 3x the expected runtime")
     args = bp.parse_known_args()
 
     if not args.force:
@@ -58,7 +63,7 @@ def main():
 
     read_file_stats = read_file_stats[0]
 
-    if args.analysis_mode == "streaming":
+    if args.analysis_mode == "optimized-streaming":
         cpu = args.cpu if args.cpu else 16
         memory = "highmem"
     else:
@@ -75,6 +80,7 @@ def main():
         cpu=cpu,
         memory=memory,
         localize_by=Localize.COPY,
+        timeout=args.genotyping_timeout_seconds,
         storage=f"{int(read_file_stats.size/10**9) + 30}Gi",
         output_dir=args.output_dir)
 
@@ -94,17 +100,17 @@ def main():
     output_prefix = re.sub(".json(.gz)?$", "", local_catalog.filename)
 
     min_locus_coverage_arg = "" if args.min_locus_coverage is None else f"--min-locus-coverage {args.min_locus_coverage}"
-    if args.analysis_mode == "streaming":
+    if args.analysis_mode == "optimized-streaming":
         s1.command(f"""/usr/bin/time --verbose ExpansionHunter {min_locus_coverage_arg} \
             --reference {local_fasta} \
             --reads {local_read_data} \
             --sex {args.sample_sex} \
             --variant-catalog {local_catalog} \
-            --analysis-mode streaming \
+            --analysis-mode optimized-streaming \
             --threads 16 \
             --output-prefix {output_prefix}""")
     else:
-        s1.command(f"""/usr/bin/time --verbose ExpansionHunter {min_locus_coverage_arg} \        
+        s1.command(f"""/usr/bin/time --verbose ExpansionHunter {min_locus_coverage_arg} \
             --cache-mates \
             --reference {local_fasta} \
             --reads {local_read_data} \
@@ -161,7 +167,7 @@ def main():
         s2.command(f"ln -s {local_path}")
 
     s2.command("set -x")
-    s2.command(f"python3.9 -m str_analysis.combine_str_json_to_tsv --include-extra-expansion-hunter-fields "
+    s2.command(f"python3 -m str_analysis.combine_str_json_to_tsv --include-extra-expansion-hunter-fields "
                f"--output-prefix {output_prefix}")
     s2.command(f"bgzip {output_prefix}.{len(step1_output_paths)}_json_files.bed")
     s2.command(f"tabix {output_prefix}.{len(step1_output_paths)}_json_files.bed.gz")
