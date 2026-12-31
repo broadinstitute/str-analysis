@@ -18,7 +18,7 @@ scripts + ATaRVa:
 scripts + inquiSTR:
    weisburd/str-analysis-with-inquistr@sha256:ffc970e3a37b392051fe3838b564e7d52ab6d383488fc7a8b17e5007bc88fb25
 scripts + HipSTR:
-   weisburd/str-analysis-with-hipstr@sha256:773c20914272dba4c5af758507b3ac750dfe04dee34f403b59890121cf13604e
+   weisburd/str-analysis-with-hipstr@sha256:430d2765c625be12bcdcd290a830868a91ca1111ec5f7ee906175f549ed34f76
 scripts + GangSTR:
    weisburd/str-analysis-with-gangstr@sha256:a5d8e2f0558fc289e0b701b7560cb40e06da454190468caffad3a50efc7da313
 scripts + EnsembleTR:
