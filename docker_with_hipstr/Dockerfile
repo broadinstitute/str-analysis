@@ -82,12 +82,11 @@ RUN wget -q https://github.com/Benson-Genomics-Lab/TRF/releases/download/v4.09.1
     && chmod 755 trf409.linux64 \
     && mv trf409.linux64 /usr/bin/trf
 
-# install HipSTR
-RUN git clone --depth 1 https://github.com/HipSTR-Tool/HipSTR \
-    && cd HipSTR \
-    && make \
-    && cp /HipSTR/HipSTR /bin/HipSTR \
-    && make clean
+# install HipSTR-bw2 (HipSTR v0.7, rewritten in Rust): copy the binary from its own image, which is also based on bookworm.
+# A push to https://github.com/bw2/HipSTR rebuilds that image and then this one.
+COPY --from=weisburd/hipstr-bw2:latest /usr/local/bin/HipSTR /bin/HipSTR
+
+RUN HipSTR --version
 
 
 ENV HTSLIB_CONFIGURE_OPTIONS="--enable-s3 --enable-gcs --enable-libcurl --with-libdeflate"
